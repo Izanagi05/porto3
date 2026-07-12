@@ -78,7 +78,7 @@ html.dark{
 
 @font-face {
     font-family: "SF Pro Text";
-    src: url("~/assets/fonts/JetBrainsMono-Semibold.ttf") format("opentype");
+    src: url("~/assets/fonts/JetBrainsMono-SemiBold.ttf") format("opentype");
     font-weight: 600;
     font-style: normal;
 }
