@@ -8,7 +8,7 @@
               <nuxt-link to="/">Home</nuxt-link>
             </li>
             <li class="mr-4">
-              <nuxt-link to="/project">Projects</nuxt-link>
+              <nuxt-link to="/projects">Projects</nuxt-link>
             </li>
             <li class="mr-4">
               <nuxt-link to="/certificate">Certificate</nuxt-link>
@@ -134,7 +134,7 @@
         <nuxt-link to="/" @click="closeSidebar">Home</nuxt-link>
       </li>
       <li>
-        <nuxt-link to="/project" @click="closeSidebar">Projects</nuxt-link>
+        <nuxt-link to="/projects" @click="closeSidebar">Projects</nuxt-link>
       </li>
       <li>
         <nuxt-link to="/certificate" @click="closeSidebar">Certificate</nuxt-link>

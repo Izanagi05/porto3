@@ -18,7 +18,7 @@
       </svg>
       &nbsp; My Projects
     </h3>
-    <p class="text-gray2 mb-4">asdasjdlaskjdlaskd</p>
+    <p class="text-gray2 mb-4">A collection of projects that reflects my journey in software engineering. Each project represents an opportunity to explore new technologies, solve real-world problems, and deepen my understanding of software architecture, backend systems, and modern web development.</p>
     <div class="line"></div>
     <br />
     <!-- <p>Filter</p> -->
@@ -65,6 +65,18 @@
 </template>
 
 <script setup lang="ts"> 
+useSeoMeta({
+  title: 'Projects | Izanagi Faris Aslam',
+  description:
+    'Explore software engineering projects built with Laravel, Nuxt, PostgreSQL, AI, REST APIs, and modern web technologies by Izanagi Faris Aslam.',
+  keywords:
+    'Projects, Software Engineering Projects, Backend Projects, Full Stack Projects, Laravel Projects, Nuxt Projects, PostgreSQL, AI Project Showcase, Portfolio Projects',
+  ogTitle: 'Projects | Izanagi Faris Aslam',
+  ogDescription:
+    'Selected project showcase from backend, full stack, and AI-related development.',
+  ogImage: '/og-image.png',
+  twitterCard: 'summary_large_image',
+})
 interface Project {
   id: number;
   title: string;

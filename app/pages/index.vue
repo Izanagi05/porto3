@@ -6,7 +6,7 @@
           <span class="availability-dot-ping"></span>
           <span class="availability-dot-core"></span>
         </span>
-        Available for new projects
+        Available for Internship, Freelance & Collaboration
       </span>
     </div>
     <div class="flex">
@@ -52,11 +52,7 @@
       </li>
     </ul> 
     <p class="text-justify mb-4 text-csblack">
-      I build systems that work reliably at scale. Whether it's crafting
-      fullstack applications, understanding infrastructure, or exploring how
-      complex systems behave, I'm driven by curiosity and a passion for depth. I
-      don't just ship code, I understand how it works, why it works, and where
-      it might break. Let's build something that lasts.
+    I am a Software Engineering student passionate about building software and continuously learning new technologies. Beyond writing code, I enjoy exploring open-source projects, studying software architecture, and understanding the complete software lifecycle. I actively follow industry trends, engage with developer communities, and believe that every challenge and failure is an opportunity to grow into a better engineer.
     </p>
     <br />
     <div class="line"></div>
@@ -79,9 +75,8 @@
         </svg>
         &nbsp; Work Experience
       </h3>
-      <p class="mb-4 text-gray2">Workexperience gwehhhh</p>
+      <p class="mb-4 text-gray2">A summary of my professional, academic, and project experiences that have shaped my journey as a Software Engineer.</p>
       <br />
-
       <div class="timeline">
         <div
           v-for="(experience, index) in experiences"
@@ -89,7 +84,6 @@
           class="timeline-item"
         >
           <div class="timeline-marker"></div>
-
           <div class="timeline-content">
             <div class="flex justify-between">
               <div>
@@ -134,22 +128,40 @@
         </svg>
         &nbsp; Services
       </h3>
-      <p class="">asdasjdlaskjdlaskd</p>
+      <p class="">I help transform ideas into modern, maintainable, and scalable software solutions with a strong focus on backend architecture and user experience.</p>
       <br />
       <div class="grid grid-cols-12">
-        <div class="col-span-6 lg:col-span-6">
-          <h3 class="mb-2">Web development</h3>
-          <p class="text-gray2">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt ipsam
-            alias repudiandae.
-          </p>
-        </div>
-      </div>
+  <div
+    v-for="service in services"
+    :key="service.title"
+    class="col-span-12 md:col-span-6"
+  >
+    <h3 class="mb-2">
+      {{ service.title }}
+    </h3>
+
+    <p class="text-gray2">
+      {{ service.description }}
+    </p>
+  </div>
+</div>
     </div>
   </div>
 </template>
 
 <script setup  lang="ts">
+useSeoMeta({
+  title: 'Izanagi Faris Aslam | Software Engineer',
+ description:
+'Portfolio of Izanagi Faris Aslam, a Software Engineering student specializing in backend and full stack development with Laravel, Nuxt, PostgreSQL, and modern web technologies.',
+ keywords:
+    'Software Engineer, Backend Developer, Full Stack Developer, Laravel Developer, Nuxt Developer, PostgreSQL, REST API, Web Developer Portfolio, Indonesia',
+  ogTitle: 'Izanagi Faris Aslam | Software Engineer',
+  ogDescription:
+    'Portfolio, services, and experience in backend and full stack development.',
+  ogImage: '/og-image.png',
+  twitterCard: 'summary_large_image',
+})
 const experiences = [
   {
     company: "PT Blablabla",
@@ -158,7 +170,7 @@ const experiences = [
     position: "Backend Developer",
   },
   {
-    company: "PT Voka Indonesia",
+    company: "PT mencari cinta",
     location: "Indonesia",
     period: "Januari 2025 - Februari 2026",
     position: "Fullstack Developer",
@@ -170,9 +182,35 @@ const experiences = [
     position: "Frontend Developer",
   },
 ];
+const services = [
+  {
+    title: "Backend Development",
+    icon: "backend",
+    description:
+      "Designing REST APIs, authentication systems, database architecture, and server-side applications using Laravel and PostgreSQL.",
+  },
+  {
+    title: "Full Stack Development",
+    icon: "stack",
+    description:
+      "Building responsive web applications with Nuxt, Vue, Laravel, and modern development practices from frontend to backend.",
+  },
+  {
+    title: "UI & Product Design",
+    icon: "figma",
+    description:
+      "Creating clean interfaces and interactive user experiences with Figma while keeping usability and developer implementation in mind.",
+  },
+  {
+    title: "Database Design",
+    icon: "database",
+    description:
+      "Designing efficient relational database structures with PostgreSQL and MySQL that prioritize maintainability and scalability.",
+  },
+]
 
-const startExperience = async () => {
-  navigateTo("/video");
-  console.log("ppp");
-};
+// const startExperience = async () => {
+//   navigateTo("/video");
+//   console.log("ppp");
+// };
 </script>

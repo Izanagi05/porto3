@@ -87,6 +87,7 @@ export default {
     roles: {
       type: Array,
       default: () => [
+        "Serabutan",
         "Backend Dev",
         "Problem Solver",
         "Frontend Dev",

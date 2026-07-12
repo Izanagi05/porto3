@@ -1,9 +1,9 @@
 <template>
   <div>
-    <div v-if="showLoading">
-      <LoadingScreen />
-    </div>
-    <div v-else>
+      <LoadingScreen
+        v-if="showLoading"
+    />
+    <div>
       <div class="grid-bg"></div>
       <NavBar /> 
       <div class="container grid grid-cols-12 cs-pt cs-pb" style="min-height: 100vh;">
@@ -65,7 +65,8 @@
         </div>
         <div class="col-span-3" style="position: relative" v-if="lgAndUp">
         <div  class="sidebar">
-
+          <div class="flex items">
+          </div>
             <HoloCard
             name="Izanagi Faris Aslam"
             eyebrow="◈ zaasunivers 2.0 ◈"
@@ -79,6 +80,10 @@
             yearNumber="4"
 
             />
+          <a    @click="downloadCV" class="project-link btn-default  font-medium px-4 py-3 rounded-2xl mt-4">
+
+            Download CV
+          </a>
           </div> 
         </div>
       </div>
@@ -86,9 +91,25 @@
   </div>
 </template>
 <script setup lang="ts">
+useSeoMeta({
+  author: 'Izanagi Faris Aslam',
+  creator: 'Izanagi Faris Aslam',
+  publisher: 'Izanagi Faris Aslam',
+  robots: 'index, follow',
+  twitterCard: 'summary_large_image',
+  ogImage: '/og-image.png',
+}) 
 import { ref, onMounted } from "vue"; 
 const showLoading = ref(true);
 const {lgAndUp, mdAndUp } = useBreakpoint();
+const downloadCV = () => {
+  const link = document.createElement("a");
+  link.href = "/cv/Izanagi-Faris-Aslam-CV.pdf";
+  link.download = "Izanagi-Faris-Aslam-CV.pdf";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
 onMounted(() => {
   setTimeout(() => {
     showLoading.value = false;

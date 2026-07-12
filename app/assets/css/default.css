@@ -89,13 +89,7 @@ html.dark{
     font-weight: 700;
     font-style: normal;
 }
-
-@font-face {
-    font-family: "SF Pro Text";
-    src: url("~/assets/fonts/JetBrainsMono-Heavy.ttf") format("opentype");
-    font-weight: 900;
-    font-style: normal;
-}
+ 
 @font-face {
     font-family: "Source Code Pro";
     src: url("~/assets/fonts/SourceCodePro-Medium.ttf") format("opentype");

@@ -20,7 +20,7 @@
     </h3>
 
     <p class="text-gray2 mb-4">
-      Sertifikat, course, dan achievement yang pernah saya dapatkan.
+      A collection of certifications and completed courses that reflect my commitment to continuous learning and staying up to date with modern software engineering and web technologies.
     </p>
 
     <div class="line"></div>
@@ -71,6 +71,18 @@
 </template>
 
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Certificates | Izanagi Faris Aslam',
+  description: 
+'Explore certifications and completed courses by Izanagi Faris Aslam, covering software engineering, backend development, full stack development, AI, and modern web technologies.',
+  keywords:
+    'Certificates, Course Certificates, Software Engineering Certificates, Laravel Certificate, Nuxt Certificate, Backend Development, Web Development Courses',
+  ogTitle: 'Certificates | Izanagi Faris Aslam',
+  ogDescription:
+    'Certificate showcase and learning achievements.',
+  ogImage: '/og-image.png',
+  twitterCard: 'summary_large_image',
+})
 import { computed, ref } from "vue";
 
 interface Certificate {
