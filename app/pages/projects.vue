@@ -18,7 +18,12 @@
       </svg>
       &nbsp; My Projects
     </h3>
-    <p class="text-gray2 mb-4">A collection of projects that reflects my journey in software engineering. Each project represents an opportunity to explore new technologies, solve real-world problems, and deepen my understanding of software architecture, backend systems, and modern web development.</p>
+    <p class="text-gray2 mb-4">
+      A collection of projects that reflects my journey in software engineering.
+      Each project represents an opportunity to explore new technologies, solve
+      real-world problems, and deepen my understanding of software architecture,
+      backend systems, and modern web development.
+    </p>
     <div class="line"></div>
     <br />
     <!-- <p>Filter</p> -->
@@ -64,19 +69,19 @@
   </div>
 </template>
 
-<script setup lang="ts"> 
+<script setup lang="ts">
 useSeoMeta({
-  title: 'Projects | Izanagi Faris Aslam',
+  title: "Projects | Izanagi Faris Aslam",
   description:
-    'Explore software engineering projects built with Laravel, Nuxt, PostgreSQL, AI, REST APIs, and modern web technologies by Izanagi Faris Aslam.',
+    "Explore software engineering projects built with Laravel, Nuxt, PostgreSQL, AI, REST APIs, and modern web technologies by Izanagi Faris Aslam.",
   keywords:
-    'Projects, Software Engineering Projects, Backend Projects, Full Stack Projects, Laravel Projects, Nuxt Projects, PostgreSQL, AI Project Showcase, Portfolio Projects',
-  ogTitle: 'Projects | Izanagi Faris Aslam',
+    "Projects, Software Engineering Projects, Backend Projects, Full Stack Projects, Laravel Projects, Nuxt Projects, PostgreSQL, AI Project Showcase, Portfolio Projects",
+  ogTitle: "Projects | Izanagi Faris Aslam",
   ogDescription:
-    'Selected project showcase from backend, full stack, and AI-related development.',
-  ogImage: '/og-image.png',
-  twitterCard: 'summary_large_image',
-})
+    "Selected project showcase from backend, full stack, and AI-related development.",
+  ogImage: "/og-image.png",
+  twitterCard: "summary_large_image",
+});
 interface Project {
   id: number;
   title: string;
@@ -123,69 +128,199 @@ const filteredProjects = computed(() => {
 });
 const projects = [
   {
-    title: "GainJar: Payroll Stream Protocol",
-    image: "https://picsum.photos/500/320?1",
-
-    featured: true,
-    category: "Web3 & Blockchain",
-    year: "2026",
-
-    description:
-      "Smart contract protocol enabling real-time salary streaming with secure on-chain payroll infrastructure.",
-
-    github: "https://github.com/izanagi/gainjar",
-    demo: "https://gainjar.vercel.app",
-
-    techStack: [
-      { name: "Solidity", icon: "solidity.svg" },
-      { name: "Foundry", icon: "foundry.svg" },
-      { name: "Arbitrum", icon: "arbitrum.svg" },
-      { name: "Next.js", icon: "nextjs.svg" },
-      { name: "TypeScript", icon: "typescript.svg" },
-    ],
-  },
-
-  {
-    title: "Smart Contract Audit Portfolio",
-    image: "https://picsum.photos/500/320?2",
-
-    featured: true,
-    category: "Security",
-    year: "2026",
-
-    description:
-      "Collection of competitive smart contract security audits and vulnerability reports from various audit platforms.",
-
-    github: "https://github.com/izanagi/smart-contract-audits",
-    demo: "https://audits.izanagi.dev",
-
-    techStack: [
-      { name: "Solidity", icon: "solidity.svg" },
-      { name: "Foundry", icon: "foundry.svg" },
-      { name: "Slither", icon: "slither.svg" },
-      { name: "CodeHawks", icon: "codehawks.svg" },
-    ],
-  },
-
-  {
-    title: "VokaHub",
-    image: "https://picsum.photos/500/320?3",
+    title: "Game Tebak Angka",
+    image: "/img/projects/guess-number.webp",
 
     featured: false,
-    category: "AI Platform",
+    category: "Game Development",
+    year: "2023",
+
+    description:
+      "Game web sederhana yang menguji kecepatan pemain dalam mencocokkan angka dengan batas waktu tertentu menggunakan mekanisme keyboard interaktif.",
+
+    github: "",
+    demo: "",
+
+    techStack: [
+      { name: "Nuxt 2", icon: "nuxt.svg" },
+      { name: "Vue.js", icon: "vue.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+    ],
+  },
+  {
+    title: "Tic Tac Toe",
+    image: "/img/projects/tictactoe.webp",
+
+    featured: false,
+    category: "Game Development",
+    year: "2023",
+
+    description:
+      "Implementasi permainan Tic Tac Toe berbasis web dengan logika permainan, validasi pemenang, dan antarmuka yang responsif.",
+
+    github: "",
+    demo: "",
+
+    techStack: [
+      { name: "Nuxt 2", icon: "nuxt.svg" },
+      { name: "Vue.js", icon: "vue.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+    ],
+  },
+  {
+    title: "Rock Paper Scissors",
+    image: "/img/projects/rps.webp",
+
+    featured: false,
+    category: "Game Development",
+    year: "2023",
+
+    description:
+      "Permainan Batu, Gunting, Kertas berbasis web dengan sistem random AI sederhana dan animasi interaktif.",
+
+    github: "",
+    demo: "",
+
+    techStack: [
+      { name: "Nuxt 2", icon: "nuxt.svg" },
+      { name: "Vue.js", icon: "vue.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+    ],
+  },
+  {
+    title: "3D Portfolio Ramen Store",
+    image: "/img/projects/ramen-portfolio.webp",
+
+    featured: true,
+    category: "Creative Portfolio",
     year: "2025",
 
     description:
-      "AI-powered innovation marketplace connecting research, industry partners, and universities.",
+      "Portfolio interaktif bertema restoran ramen dalam lingkungan 3D, di mana setiap area menampilkan informasi, proyek, dan pengalaman secara eksploratif.",
 
-    github: "https://github.com/izanagi/vokahub",
-    demo: "https://vokahub.id",
+    github: "",
+    demo: "",
 
     techStack: [
-      { name: "Laravel", icon: "laravel.svg" },
-      { name: "Nuxt", icon: "nuxt.svg" },
-      { name: "MySQL", icon: "mysql.svg" },
-      { name: "Supabase", icon: "supabase.svg" },
+      { name: "Three.js", icon: "threejs.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+      { name: "Blender", icon: "blender.svg" },
+    ],
+  },
+  {
+    title: "ZaasUniverse",
+    image: "/img/projects/zaasuniverse.webp",
+
+    featured: true,
+    category: "Creative Web",
+    year: "2024",
+
+    description:
+      "Website eksploratif dengan elemen 3D dan animasi interaktif menggunakan Three.js untuk menghadirkan pengalaman visual yang imersif.",
+
+    github: "",
+    demo: "",
+
+    techStack: [
+      { name: "HTML", icon: "html.svg" },
+      { name: "CSS", icon: "css.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+      { name: "Three.js", icon: "threejs.svg" },
+    ],
+  },
+  {
+    title: "Portfolio V1",
+    image: "/img/projects/portfolio-v1.webp",
+
+    featured: false,
+    category: "Portfolio",
+    year: "2024",
+
+    description:
+      "Versi pertama website portfolio pribadi yang menampilkan profil, pengalaman, proyek, dan informasi kontak menggunakan Nuxt.",
+
+    github: "",
+    demo: "",
+
+    techStack: [
+      { name: "Nuxt 2", icon: "nuxt.svg" },
+      { name: "Vue.js", icon: "vue.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+    ],
+  },
+  {
+    title: "Native Portfolio",
+    image: "/img/projects/native-portfolio.webp",
+
+    featured: false,
+    category: "Portfolio",
+    year: "2023",
+
+    description:
+      "Website portfolio pribadi yang dikembangkan tanpa framework menggunakan HTML, CSS, dan JavaScript murni sebagai latihan fundamental web development.",
+
+    github: "",
+    demo: "",
+
+    techStack: [
+      { name: "HTML", icon: "html.svg" },
+      { name: "CSS", icon: "css.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+    ],
+  },
+  {
+    title: "CitroCell UI Design",
+    image: "/img/projects/citrocell.webp",
+
+    featured: true,
+    category: "UI/UX Design",
+    year: "2024",
+
+    description:
+      "Desain aplikasi mobile untuk membantu pengguna memahami kandungan gizi makanan melalui pemindaian, pelacakan konsumsi harian, dan perhitungan kalori serta nutrisi.",
+
+    github: "",
+    demo: "",
+
+    techStack: [{ name: "Figma", icon: "figma.svg" }],
+  },
+  {
+    title: "3D Landing Page",
+    image: "/img/projects/3d-landing.webp",
+
+    featured: true,
+    category: "Creative Web",
+    year: "2025",
+
+    description:
+      "Interactive 3D landing page combining Spline scenes with smooth Framer Motion animations to create an engaging and modern web experience.",
+
+    github: "",
+    demo: "",
+
+    techStack: [
+      { name: "Spline", icon: "spline.svg" },
+      { name: "Framer Motion", icon: "framer.svg" },
+    ],
+  },
+  {
+    title: "Class Portfolio Website",
+    image: "/img/projects/class-portfolio.webp",
+
+    featured: false,
+    category: "Portfolio",
+    year: "2023",
+
+    description:
+      "Mobile-first portfolio website developed for a classroom project. The application focuses on responsive layouts and an optimized browsing experience across mobile devices.",
+
+    github: "",
+    demo: "",
+
+    techStack: [
+      { name: "Nuxt 2", icon: "nuxt.svg" },
+      { name: "Vue.js", icon: "vue.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
     ],
   },
 ];

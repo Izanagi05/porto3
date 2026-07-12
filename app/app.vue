@@ -1,15 +1,36 @@
 <template>
   <div>
-      <LoadingScreen
-        v-if="showLoading"
-    />
+    <!-- <LoadingScreen v-if="showLoading" /> -->
     <div>
       <div class="grid-bg"></div>
-      <NavBar /> 
-      <div class="container grid grid-cols-12 cs-pt cs-pb" style="min-height: 100vh;">
+      <NavBar />
+      <div
+        class="container grid grid-cols-12 cs-pt cs-pb"
+        style="min-height: 100vh"
+      >
         <div class="col-span-3" v-if="lgAndUp">
-            <div class="sidebar gap-4">
-            <a href="github" target="_blank" class="">
+          <div class="sidebar gap-4">
+            <a
+              href="https://id.linkedin.com/in/izanagi-faris-aslam-2b81842a2"
+              target="_blank"
+              class=""
+            >
+              <div class="icon-cta rounded-full p-2">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="36"
+                  height="36"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    fill="currentColor"
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"
+                  />
+                </svg>
+              </div>
+            </a>
+            <a href="https://github.com/Izanagi05/" target="_blank" class="">
               <div class="icon-cta rounded-full p-2">
                 <svg
                   class=" "
@@ -26,7 +47,11 @@
                 </svg>
               </div>
             </a>
-            <a href="github" target="_blank" class="">
+            <a
+              href="https://www.instagram.com/zaa.frsslm"
+              target="_blank"
+              class=""
+            >
               <div class="icon-cta rounded-full p-2">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -42,7 +67,11 @@
                 </svg>
               </div>
             </a>
-            <a href="github" target="_blank" class="">
+            <a
+              href="mailto:izanagifarisaslam5@gmail.com"
+              target="_blank"
+              class=""
+            >
               <div class="icon-cta rounded-full p-2">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -59,32 +88,32 @@
               </div>
             </a>
           </div>
-          </div>
-        <div :class=" [lgAndUp?'col-span-6':'col-span-12',' px-4']">
+        </div>
+        <div :class="[lgAndUp ? 'col-span-6' : 'col-span-12', ' px-4']">
           <NuxtPage />
         </div>
         <div class="col-span-3" style="position: relative" v-if="lgAndUp">
-        <div  class="sidebar">
-          <div class="flex items">
-          </div>
+          <div class="sidebar">
+            <div class="flex items"></div>
             <HoloCard
-            name="Izanagi Faris Aslam"
-            eyebrow="◈ zaasunivers 2.0 ◈"
-            photoSrc="./img/omaga.png"
-            orgName="Software Engineering"
-            brandName="@zaa.frsslm"
-            congratsText="Serabutan"
-             :bgPattern="['Laravel', 'Nuxt JS', 'DB Designer']"
-            badgeText="Let's Connect"
-            logoText=""
-            yearNumber="4"
-
+              name="Izanagi Faris Aslam"
+              eyebrow="◈ zaasunivers 2.0 ◈"
+              photoSrc="./img/poto.webp"
+              orgName="Software Engineering"
+              brandName="@zaa.frsslm"
+              congratsText="Serabutan"
+              :bgPattern="['Laravel', 'Nuxt JS', 'DB Designer']"
+              badgeText="Let's Connect"
+              logoText=""
+              yearNumber="4"
             />
-          <a    @click="downloadCV" class="project-link btn-default  font-medium px-4 py-3 rounded-2xl mt-4">
-
-            Download CV
-          </a>
-          </div> 
+            <a
+              @click="downloadCV"
+              class="project-link btn-default font-medium px-4 py-3 rounded-2xl mt-4"
+            >
+              Download CV
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -92,16 +121,16 @@
 </template>
 <script setup lang="ts">
 useSeoMeta({
-  author: 'Izanagi Faris Aslam',
-  creator: 'Izanagi Faris Aslam',
-  publisher: 'Izanagi Faris Aslam',
-  robots: 'index, follow',
-  twitterCard: 'summary_large_image',
-  ogImage: '/og-image.png',
-}) 
-import { ref, onMounted } from "vue"; 
+  author: "Izanagi Faris Aslam",
+  creator: "Izanagi Faris Aslam",
+  publisher: "Izanagi Faris Aslam",
+  robots: "index, follow",
+  twitterCard: "summary_large_image",
+  ogImage: "/og-image.png",
+});
+import { ref, onMounted } from "vue";
 const showLoading = ref(true);
-const {lgAndUp, mdAndUp } = useBreakpoint();
+const { lgAndUp, mdAndUp } = useBreakpoint();
 const downloadCV = () => {
   const link = document.createElement("a");
   link.href = "/cv/Izanagi-Faris-Aslam-CV.pdf";
