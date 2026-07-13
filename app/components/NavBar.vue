@@ -1,26 +1,30 @@
 <template>
   <nav>
     <div class="container grid grid-cols-12">
-      <div v-if="!mdAndDown" class="col-start-4 col-span-6 px-4 flex justify-between items-center">
+      <div v-if="!mdAndDown" class="col-start-3 col-span-7 px-4 flex justify-between items-center">
         <div >
           <ul class="rute flex justify-start font-semibold">
-            <li class="mr-4">
+            <li class="mr-6">
               <nuxt-link to="/">Home</nuxt-link>
             </li>
-            <li class="mr-4">
+            <li class="mr-6">
               <nuxt-link to="/projects">Projects</nuxt-link>
             </li>
-            <li class="mr-4">
+            <li class="mr-6">
               <nuxt-link to="/certificate">Certificate</nuxt-link>
             </li>
-            <li class="mr-4">
+            <li class="mr-6">
               <nuxt-link to="/about">About</nuxt-link>
+            </li>
+            <li class="mr-6">
+              <nuxt-link to="/contact">Contact</nuxt-link>
             </li>
           </ul>
         </div> 
         <button
           class="icon-cta p-2 rounded-full"
           @click="toggleTheme"
+          :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
         >
           <svg
             v-if="!isDark"
@@ -64,12 +68,7 @@
               stroke="currentColor"
               fill="none"
               stroke-linecap="round"
-              stroke-linejoin="round"
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded="false"
-              aria-controls="radix-_r_0_"
-              data-state="closed"
+              stroke-linejoin="round" 
             >
               <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
               <path d="M4 8l16 0"></path>
@@ -142,6 +141,9 @@
       <li>
         <nuxt-link to="/about" @click="closeSidebar">About</nuxt-link>
       </li>
+      <li>
+        <nuxt-link to="/contact" @click="closeSidebar">Contact</nuxt-link>
+      </li>
     </ul>
   </div>
 </template>
@@ -205,6 +207,8 @@ onMounted(() => {
 
 .sidebar{
   position:fixed;
+  display: flex;
+  justify-content: flex-start;
   top:0;
   left:0;
   width:280px;
@@ -212,8 +216,9 @@ onMounted(() => {
   background:var(--cswhite);
   transform:translateX(-100%);
   transition:.3s;
-  z-index:100;
+  z-index:999;
   padding:20px;
+
 }
 
 .sidebar.active{
@@ -221,6 +226,7 @@ onMounted(() => {
 }
 
 .sidebar-header{
+  width:100%;
   display:flex;
   justify-content:flex-end;
 }
@@ -235,9 +241,10 @@ onMounted(() => {
 }
 
 .sidebar-menu{
+  width:100%;
   list-style:none;
   padding:0;
-  margin:30px 0 0;
+  margin:80px 0 0 20px;
 }
 
 .sidebar-menu li{

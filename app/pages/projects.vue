@@ -2,21 +2,19 @@
   <div class="">
     <h3 class="mb-2 flex items-center font-semibold">
       <svg
-        width="15"
-        height="15"
-        viewBox="0 0 15 15"
-        fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        class="size-5"
+        width="30"
+        height="30"
+        viewBox="0 0 24 24"
       >
+        <path d="M0 0h24v24H0z" fill="none" />
         <path
-          d="M9.96424 2.68571C10.0668 2.42931 9.94209 2.13833 9.6857 2.03577C9.4293 1.93322 9.13832 2.05792 9.03576 2.31432L5.03576 12.3143C4.9332 12.5707 5.05791 12.8617 5.3143 12.9642C5.5707 13.0668 5.86168 12.9421 5.96424 12.6857L9.96424 2.68571ZM3.85355 5.14646C4.04882 5.34172 4.04882 5.6583 3.85355 5.85356L2.20711 7.50001L3.85355 9.14646C4.04882 9.34172 4.04882 9.6583 3.85355 9.85356C3.65829 10.0488 3.34171 10.0488 3.14645 9.85356L1.14645 7.85356C0.951184 7.6583 0.951184 7.34172 1.14645 7.14646L3.14645 5.14646C3.34171 4.9512 3.65829 4.9512 3.85355 5.14646ZM11.1464 5.14646C11.3417 4.9512 11.6583 4.9512 11.8536 5.14646L13.8536 7.14646C14.0488 7.34172 14.0488 7.6583 13.8536 7.85356L11.8536 9.85356C11.6583 10.0488 11.3417 10.0488 11.1464 9.85356C10.9512 9.6583 10.9512 9.34172 11.1464 9.14646L12.7929 7.50001L11.1464 5.85356C10.9512 5.6583 10.9512 5.34172 11.1464 5.14646Z"
           fill="currentColor"
-          fill-rule="evenodd"
-          clip-rule="evenodd"
-        ></path>
+          d="m12.89 3l1.96.4L11.11 21l-1.96-.4zm6.7 9L16 8.41V5.58L22.42 12L16 18.41v-2.83zM1.58 12L8 5.58v2.83L4.41 12L8 15.58v2.83z"
+        />
       </svg>
-      &nbsp; My Projects
+
+      &nbsp;My Projects
     </h3>
     <p class="text-gray2 mb-4">
       A collection of projects that reflects my journey in software engineering.
@@ -26,13 +24,16 @@
     </p>
     <div class="line"></div>
     <br />
-    <!-- <p>Filter</p> -->
-    <div class="flex items-center justify-between">
-      <p style="font-size: small">
-        Showing {{ filteredProjects.length }} of {{ projects.length }} projects
-      </p>
-      <div>
-        <div class="project-search mt-4 mb-6">
+    <!-- <p>Filter</p> --><div class="grid grid-cols-12 gap-8 mb-6">
+        <div class="col-span-2">
+        <select v-model="selectedYear" class="project-select">
+          <option v-for="year in years" :key="year" :value="year">
+            {{ year }}
+          </option>
+        </select>
+      </div>
+      <div class="col-span-10">
+        <div class="project-search">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="18"
@@ -41,20 +42,31 @@
             fill="none"
             stroke="currentColor"
             stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
           >
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
           </svg>
 
-          <input v-model="nyari" type="text" placeholder="Search projects..." />
+          <input
+            v-model="nyari"
+            type="text"
+            placeholder="Search project, technology..."
+          />
         </div>
       </div>
+
+    
     </div>
+    <div class="flex items-center justify-between mb-5">
+      <p class="text-gray2 text-sm">
+        Showing {{ displayedProjects.length }} of
+        {{ filteredProjects.length }} projects
+      </p>
+    </div>
+    
     <div class="projects grid grid-cols-12 gap-8 mt-4">
       <ProjectCard
-        v-for="project in filteredProjects"
+        v-for="project in displayedProjects"
         :key="project.title"
         :project="project"
         @open="selectedProject = $event"
@@ -65,6 +77,29 @@
         :project="selectedProject"
         @close="selectedProject = null"
       />
+      <div class="col-span-12 flex justify-center items-center">
+        <div
+          v-if="visibleCount < filteredProjects.length"
+          class="flex justify-center mt-8"
+        >
+        <div class="grid justify-center"   @click="visibleCount += 4">
+          <button
+            class="btn-showmore px-5 py-1 rounded-xl"
+          
+          >
+            Show More
+          </button>
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="24" viewBox="0 0 12 24" style="transform: rotate(90deg);">
+        <path d="M0 0h12v24H0z" fill="none" />
+	<defs>
+		<path id="SVG1pzpbdYY" fill="currentColor" d="m7.588 12.43l-1.061 1.06L.748 7.713a.996.996 0 0 1 0-1.413L6.527.52l1.06 1.06l-5.424 5.425z" />
+	</defs>
+	<use fill-rule="evenodd" href="#SVG1pzpbdYY" transform="rotate(-180 5.02 9.505)" />
+</svg>
+        </div>
+        </div>
+        </div> 
+
     </div>
   </div>
 </template>
@@ -103,44 +138,61 @@ interface Project {
     icon: string;
   }[];
 }
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 const selectedProject = ref<Project | null>(null);
 const categories = ["All", "Web Development", "Web3 & Blockchain", "Security"];
 
 const selected = ref("All");
-
+const selectedYear = ref("All");
+const visibleCount = ref(6);
 const nyari = ref("");
+
 const filteredProjects = computed(() => {
   const keyword = nyari.value.toLowerCase().trim();
 
-  if (!keyword) return projects;
+  return projects
+    .filter((project) => {
+      const matchSearch =
+        !keyword ||
+        project.title.toLowerCase().includes(keyword) ||
+        project.category.toLowerCase().includes(keyword) ||
+        project.description.toLowerCase().includes(keyword) ||
+        project.techStack.some((tech) =>
+          tech.name.toLowerCase().includes(keyword)
+        );
 
-  return projects.filter((project) => {
-    return (
-      project.title.toLowerCase().includes(keyword) ||
-      project.category.toLowerCase().includes(keyword) ||
-      project.description.toLowerCase().includes(keyword) ||
-      project.techStack.some((tech) =>
-        tech.name.toLowerCase().includes(keyword)
-      )
-    );
-  });
+      const matchYear =
+        selectedYear.value === "All" || project.year === selectedYear.value;
+
+      return matchSearch && matchYear;
+    })
+    .sort((a, b) => Number(b.year) - Number(a.year));
+});
+const years = computed(() => {
+  return [
+    "All",
+    ...new Set(
+      projects.map((p) => p.year).sort((a, b) => Number(b) - Number(a))
+    ),
+  ];
+});
+const displayedProjects = computed(() => {
+  return filteredProjects.value.slice(0, visibleCount.value);
+});
+watch([nyari, selectedYear], () => {
+  visibleCount.value = 6;
 });
 const projects = [
   {
     title: "Game Tebak Angka",
-    image: "/img/projects/guess-number.webp",
-
+    image: "/img/prj/samakanangka.webp",
     featured: false,
     category: "Game Development",
     year: "2023",
-
     description:
       "Game web sederhana yang menguji kecepatan pemain dalam mencocokkan angka dengan batas waktu tertentu menggunakan mekanisme keyboard interaktif.",
-
-    github: "",
-    demo: "",
-
+    github: "https://github.com/Izanagi05/myint/tree/main/gameku1",
+    demo: "https://myintgameku1.vercel.app/",
     techStack: [
       { name: "Nuxt 2", icon: "nuxt.svg" },
       { name: "Vue.js", icon: "vue.svg" },
@@ -149,18 +201,15 @@ const projects = [
   },
   {
     title: "Tic Tac Toe",
-    image: "/img/projects/tictactoe.webp",
-
+    image: "/img/prj/tictactoe.webp",
     featured: false,
     category: "Game Development",
     year: "2023",
-
     description:
       "Implementasi permainan Tic Tac Toe berbasis web dengan logika permainan, validasi pemenang, dan antarmuka yang responsif.",
-
-    github: "",
-    demo: "",
-
+    github:
+      "https://github.com/Izanagi05/myint/tree/main/tic-tac-toe/tictactoeku",
+    demo: "https://tictactoeku.vercel.app/",
     techStack: [
       { name: "Nuxt 2", icon: "nuxt.svg" },
       { name: "Vue.js", icon: "vue.svg" },
@@ -169,7 +218,7 @@ const projects = [
   },
   {
     title: "Rock Paper Scissors",
-    image: "/img/projects/rps.webp",
+    image: "/img/prj/guntingkertas.webp",
 
     featured: false,
     category: "Game Development",
@@ -178,8 +227,8 @@ const projects = [
     description:
       "Permainan Batu, Gunting, Kertas berbasis web dengan sistem random AI sederhana dan animasi interaktif.",
 
-    github: "",
-    demo: "",
+    github: "https://github.com/Izanagi05/myint/tree/main/su-it/suit-game",
+    demo: "https://gunting-kertas-batu.vercel.app/",
 
     techStack: [
       { name: "Nuxt 2", icon: "nuxt.svg" },
@@ -189,17 +238,17 @@ const projects = [
   },
   {
     title: "3D Portfolio Ramen Store",
-    image: "/img/projects/ramen-portfolio.webp",
+    image: "/img/prj/3dweb.webp",
 
     featured: true,
     category: "Creative Portfolio",
-    year: "2025",
+    year: "2024",
 
     description:
       "Portfolio interaktif bertema restoran ramen dalam lingkungan 3D, di mana setiap area menampilkan informasi, proyek, dan pengalaman secara eksploratif.",
 
     github: "",
-    demo: "",
+    demo: "https://zaaasfood.izanagifaris.my.id/",
 
     techStack: [
       { name: "Three.js", icon: "threejs.svg" },
@@ -208,39 +257,16 @@ const projects = [
     ],
   },
   {
-    title: "ZaasUniverse",
-    image: "/img/projects/zaasuniverse.webp",
-
-    featured: true,
-    category: "Creative Web",
-    year: "2024",
-
-    description:
-      "Website eksploratif dengan elemen 3D dan animasi interaktif menggunakan Three.js untuk menghadirkan pengalaman visual yang imersif.",
-
-    github: "",
-    demo: "",
-
-    techStack: [
-      { name: "HTML", icon: "html.svg" },
-      { name: "CSS", icon: "css.svg" },
-      { name: "JavaScript", icon: "javascript.svg" },
-      { name: "Three.js", icon: "threejs.svg" },
-    ],
-  },
-  {
     title: "Portfolio V1",
-    image: "/img/projects/portfolio-v1.webp",
+    image: "/img/prj/portov1.webp",
 
     featured: false,
     category: "Portfolio",
     year: "2024",
-
     description:
       "Versi pertama website portfolio pribadi yang menampilkan profil, pengalaman, proyek, dan informasi kontak menggunakan Nuxt.",
-
     github: "",
-    demo: "",
+    demo: "https://izanagifarisaslam.vercel.app/",
 
     techStack: [
       { name: "Nuxt 2", icon: "nuxt.svg" },
@@ -250,11 +276,11 @@ const projects = [
   },
   {
     title: "Native Portfolio",
-    image: "/img/projects/native-portfolio.webp",
+    image: "/img/prj/nativeporto.webp",
 
     featured: false,
     category: "Portfolio",
-    year: "2023",
+    year: "2025 ",
 
     description:
       "Website portfolio pribadi yang dikembangkan tanpa framework menggunakan HTML, CSS, dan JavaScript murni sebagai latihan fundamental web development.",
@@ -270,33 +296,29 @@ const projects = [
   },
   {
     title: "CitroCell UI Design",
-    image: "/img/projects/citrocell.webp",
-
+    image: "/img/prj/figmacitrocal.webp",
     featured: true,
     category: "UI/UX Design",
-    year: "2024",
-
+    year: "2025",
     description:
       "Desain aplikasi mobile untuk membantu pengguna memahami kandungan gizi makanan melalui pemindaian, pelacakan konsumsi harian, dan perhitungan kalori serta nutrisi.",
-
     github: "",
-    demo: "",
-
+    demo: "https://www.figma.com/proto/aO6fC6AYKIYzWcf4pr21JL/Untitled?node-id=1-1327&p=f&t=jldQ60Z3O3WrUJS0-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A156",
     techStack: [{ name: "Figma", icon: "figma.svg" }],
   },
   {
     title: "3D Landing Page",
-    image: "/img/projects/3d-landing.webp",
+    image: "/img/prj/3dspline.webp",
 
     featured: true,
-    category: "Creative Web",
+    category: "Ryo Yamada's Page",
     year: "2025",
 
     description:
-      "Interactive 3D landing page combining Spline scenes with smooth Framer Motion animations to create an engaging and modern web experience.",
+      "Interactive 3D Ryo Yamada's page combining Spline scenes with smooth Framer Motion animations to create an engaging and modern web experience.",
 
     github: "",
-    demo: "",
+    demo: "https://myfirstsplinezaa005.framer.website/",
 
     techStack: [
       { name: "Spline", icon: "spline.svg" },
@@ -305,17 +327,17 @@ const projects = [
   },
   {
     title: "Class Portfolio Website",
-    image: "/img/projects/class-portfolio.webp",
+    image: "/img/prj/portokelas.webp",
 
     featured: false,
     category: "Portfolio",
-    year: "2023",
+    year: "2024",
 
     description:
       "Mobile-first portfolio website developed for a classroom project. The application focuses on responsive layouts and an optimized browsing experience across mobile devices.",
 
     github: "",
-    demo: "",
+    demo: "https://rplu18.vercel.app/",
 
     techStack: [
       { name: "Nuxt 2", icon: "nuxt.svg" },
@@ -326,37 +348,61 @@ const projects = [
 ];
 </script>
 <style scoped>
-.project-search {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.project-select {
+  width: 100%;
+  height: 100%;
 
-  padding: 0.8rem 1rem;
+  padding: 0.82rem 1rem;
 
   border: 1px solid var(--grid-color);
   border-radius: 14px;
 
   background: var(--cswhite2);
+  color: var(--csblack);
+
+  outline: none;
+  cursor: pointer;
+
+  transition: 0.25s;
 }
 
-.project-search svg {
-  flex-shrink: 0;
-  color: var(--csgray);
+.project-select:hover {
+  border-color: #52ffd0;
+}
+
+.project-select:focus {
+  border-color: #52ffd0;
+}
+
+.project-select option {
+  background: var(--cswhite2);
+  color: var(--csblack);
+}
+.project-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  width: 100%;
+  padding: 0.82rem 1rem;
+
+  border: 1px solid var(--grid-color);
+  border-radius: 14px;
+
+  background: var(--cswhite2);
+
+  transition: 0.25s;
 }
 
 .project-search input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
 
   background: transparent;
   border: none;
   outline: none;
 
   color: var(--csblack);
-  font-size: 0.95rem;
-}
-
-.project-search input::placeholder {
-  color: var(--csgray);
 }
 
 .project-search:focus-within {

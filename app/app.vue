@@ -1,14 +1,15 @@
 <template>
   <div>
-    <!-- <LoadingScreen v-if="showLoading" /> -->
-    <div>
+    <LoadingScreen v-if="!isReady" />
+
+    <div v-else>
       <div class="grid-bg"></div>
       <NavBar />
       <div
         class="container grid grid-cols-12 cs-pt cs-pb"
         style="min-height: 100vh"
       >
-        <div class="col-span-3" v-if="lgAndUp">
+        <div class="col-span-2" v-if="lgAndUp">
           <div class="sidebar gap-4">
             <a
               href="https://id.linkedin.com/in/izanagi-faris-aslam-2b81842a2"
@@ -89,7 +90,7 @@
             </a>
           </div>
         </div>
-        <div :class="[lgAndUp ? 'col-span-6' : 'col-span-12', ' px-4']">
+        <div :class="[lgAndUp ? 'col-span-7 px-4' : 'col-span-12 px-2', ' ']">
           <NuxtPage />
         </div>
         <div class="col-span-3" style="position: relative" v-if="lgAndUp">
@@ -116,6 +117,7 @@
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   </div>
 </template>
@@ -128,7 +130,7 @@ useSeoMeta({
   twitterCard: "summary_large_image",
   ogImage: "/og-image.png",
 });
-import { ref, onMounted } from "vue";
+import { ref, onMounted, nextTick } from "vue";
 const showLoading = ref(true);
 const { lgAndUp, mdAndUp } = useBreakpoint();
 const downloadCV = () => {
@@ -139,6 +141,16 @@ const downloadCV = () => {
   link.click();
   document.body.removeChild(link);
 };
+const isReady = ref(false);
+
+onMounted(async () => {
+  await nextTick();
+
+  // opsional jika ingin memberi sedikit waktu animasi loading
+  setTimeout(() => {
+    isReady.value = true;
+  }, 500);
+});
 onMounted(() => {
   setTimeout(() => {
     showLoading.value = false;

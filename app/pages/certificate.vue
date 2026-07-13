@@ -1,26 +1,19 @@
 <template>
   <div>
     <h3 class="mb-2 flex items-center font-semibold">
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 15 15"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        class="size-5"
-      >
-        <path
-          d="M9.96424 2.68571C10.0668 2.42931 9.94209 2.13833 9.6857 2.03577C9.4293 1.93322 9.13832 2.05792 9.03576 2.31432L5.03576 12.3143C4.9332 12.5707 5.05791 12.8617 5.3143 12.9642C5.5707 13.0668 5.86168 12.9421 5.96424 12.6857L9.96424 2.68571ZM3.85355 5.14646C4.04882 5.34172 4.04882 5.6583 3.85355 5.85356L2.20711 7.50001L3.85355 9.14646C4.04882 9.34172 4.04882 9.6583 3.85355 9.85356C3.65829 10.0488 3.34171 10.0488 3.14645 9.85356L1.14645 7.85356C0.951184 7.6583 0.951184 7.34172 1.14645 7.14646L3.14645 5.14646C3.34171 4.9512 3.65829 4.9512 3.85355 5.14646ZM11.1464 5.14646C11.3417 4.9512 11.6583 4.9512 11.8536 5.14646L13.8536 7.14646C14.0488 7.34172 14.0488 7.6583 13.8536 7.85356L11.8536 9.85356C11.6583 10.0488 11.3417 10.0488 11.1464 9.85356C10.9512 9.6583 10.9512 9.34172 11.1464 9.14646L12.7929 7.50001L11.1464 5.85356C10.9512 5.6583 10.9512 5.34172 11.1464 5.14646Z"
-          fill="currentColor"
-          fill-rule="evenodd"
-          clip-rule="evenodd"
-        />
-      </svg>
-      &nbsp; My Certificates
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="currentColor" d="m13 21l2-1l2 1v-7h-4m4-5V7l-2 1l-2-1v2l-2 1l2 1v2l2-1l2 1v-2l2-1m1-7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7v-2H4V5h16v10h-1v2h1a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5H5V6h6m-2 5H5V9h4m2 5H5v-2h6Z" />
+</svg>
+
+
+      &nbsp;My Certificates
     </h3>
 
     <p class="text-gray2 mb-4">
-      A collection of certifications and completed courses that reflect my commitment to continuous learning and staying up to date with modern software engineering and web technologies.
+      A collection of certifications and completed courses that reflect my
+      commitment to continuous learning and staying up to date with modern
+      software engineering and web technologies.
     </p>
 
     <div class="line"></div>
@@ -28,7 +21,8 @@
 
     <div class="flex items-center justify-between">
       <p style="font-size: small">
-        Showing {{ filteredCertificates.length }} of {{ certificates.length }} certificates
+        Showing {{ filteredCertificates.length }} of
+        {{ certificates.length }} certificates
       </p>
 
       <div>
@@ -48,7 +42,11 @@
             <path d="m21 21-4.3-4.3"></path>
           </svg>
 
-          <input v-model="nyari" type="text" placeholder="Search certificates..." />
+          <input
+            v-model="nyari"
+            type="text"
+            placeholder="Search certificates..."
+          />
         </div>
       </div>
     </div>
@@ -72,17 +70,16 @@
 
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Certificates | Izanagi Faris Aslam',
-  description: 
-'Explore certifications and completed courses by Izanagi Faris Aslam, covering software engineering, backend development, full stack development, AI, and modern web technologies.',
+  title: "Certificates | Izanagi Faris Aslam",
+  description:
+    "Explore certifications and completed courses by Izanagi Faris Aslam, covering software engineering, backend development, full stack development, AI, and modern web technologies.",
   keywords:
-    'Certificates, Course Certificates, Software Engineering Certificates, Laravel Certificate, Nuxt Certificate, Backend Development, Web Development Courses',
-  ogTitle: 'Certificates | Izanagi Faris Aslam',
-  ogDescription:
-    'Certificate showcase and learning achievements.',
-  ogImage: '/og-image.png',
-  twitterCard: 'summary_large_image',
-})
+    "Certificates, Course Certificates, Software Engineering Certificates, Laravel Certificate, Nuxt Certificate, Backend Development, Web Development Courses",
+  ogTitle: "Certificates | Izanagi Faris Aslam",
+  ogDescription: "Certificate showcase and learning achievements.",
+  ogImage: "/og-image.png",
+  twitterCard: "summary_large_image",
+});
 import { computed, ref } from "vue";
 
 interface Certificate {
@@ -100,35 +97,44 @@ const nyari = ref("");
 const certificates = [
   {
     id: 1,
-    title: "Responsive Web Design",
-    source: "freeCodeCamp",
-    image: "https://picsum.photos/700/450?1",
-    year: "2025",
-    url: "https://example.com",
+    title: "Memulai Pemrograman dengan Python",
+    source: "Dicoding",
+    image: "/img/certif/1.webp",
+    year: "2024",
+    url: "#",
   },
   {
     id: 2,
-    title: "JavaScript Algorithms and Data Structures",
-    source: "freeCodeCamp",
-    image: "https://picsum.photos/700/450?2",
-    year: "2025",
-    url: "https://example.com",
+    title: "Belajar dasar visualisasi data",
+    source: "Dicoding",
+    image: "/img/certif/2.webp",
+    year: "2024",
+    url: "#",
   },
   {
     id: 3,
-    title: "Google UX Design Certificate",
-    source: "Coursera",
-    image: "https://picsum.photos/700/450?3",
+    title: "Machine Learning & AI Buil Real World AI App with Gemini",
+    source: "Google Cloud",
+    image:
+      "/img/certif/build-real-world-ai-applications-with-gemini-and-im.png",
     year: "2026",
-    url: "https://example.com",
+    url: "https://www.credly.com/badges/cac0e72b-c5c5-4801-8c92-75fd57cbfc88/public_url",
   },
   {
     id: 4,
-    title: "Belajar Dasar Pemrograman Web",
-    source: "Dicoding",
-    image: "https://picsum.photos/700/450?4",
+    title: "Prompt Design In Vertex AI",
+    source: "Google Cloud",
+    image: "/img/certif/prompt-design-in-vertex-ai-skill-badge.png",
     year: "2024",
-    url: "https://example.com",
+    url: "https://www.credly.com/badges/ecb9d18e-8c70-42bf-b73f-290ba121fa47/linked_in_profile",
+  },
+  {
+    id: 4,
+    title: "Google Play Store Listing",
+    source: "Google Play Academy",
+    image: "/img/certif/studyjam.png",
+    year: "2024",
+    url: "https://www.credential.net/7f4256da-b9d5-4f47-be08-0049b48c6178#acc.GHusltgo",
   },
 ];
 

@@ -17,7 +17,7 @@
         </span>
       </div>
       <p class="text-gray2 mt-4">
-        {{ project.description }}
+         {{ project.description.slice(0, 80) }}{{ project.description.length > 80 ? '...' : '' }}
       </p>
       <p class="text-gray mt-2" style="font-size: small;">
         {{ project.year }}
@@ -30,6 +30,14 @@
         >
           {{ tag.name }}
         </span>
+      </div>
+      <div class="flex justify-end mt-4">
+        <a :href="project.github" target="_blank" class="project-link btn-default font-medium px-3 py-2  rounded-2xl mr-2" >
+                Github
+              </a>
+              <a :href="project.demo" target="_blank" class="project-link btn-default-outline font-medium px-3 py-2  rounded-2xl">
+                Live Demo
+              </a>
       </div>
     </div>
   </article>

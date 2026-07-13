@@ -15,6 +15,8 @@ p{
   --cswhite2: #e7e7e7;
   --csgray: #8D8D95;
   --csgray2: #7D7D85;
+  --csbtnhoverblack:#05050513;
+  --csbtnhoverblackactve:#00000035;
   
 
   --shadow: rgba(17,24,39,.08);
@@ -39,6 +41,8 @@ html.dark{
     --grid-color: rgba(255,255,255,.05);
   --csgray: #A1A1AA;
   --csgray2: #71717A;
+  --csbtnhoverblack:#ffffff13;
+  --csbtnhoverblackactve:#ffffff7a;
 
   --shadow: rgba(0,0,0,.55);
   --grid-color: rgba(255,255,255,.04);
@@ -109,6 +113,9 @@ html{
 h1,h2,h3,h4,h5,h6, a , span {
     font-family: "SF Pro Text", sans-serif;
 }
+svg{
+  color: var(--csblack);
+}
 p{
   font-weight: 500;
   font-family: "Source Code Pro", sans-serif;
@@ -117,13 +124,25 @@ p{
   background-color: var(--csblack);
   border:none;
   color: var(--cswhite);
+  border:solid 1px var(--csblack);
   
     transition:.25s;
 }
 .btn-default:hover{
-  /* background-color: transparent;
+  background:var(--cswhite);
+  color:var(--csblack);
   border:solid 1px var(--csblack);
-  color: var(--csblack); */
+}
+.btn-default:active{
+  background-color: var(--csbtnhoverblack);
+
+}
+.btn-showmore{
+  background-color: transparent;
+  border:none;
+  color: var(--csblack);
+  
+    transition:.25s;
 }
 .btn-default-outline{
   background-color: transparent;
@@ -133,9 +152,10 @@ p{
     transition:.25s;
 }
 .btn-default-outline:hover{
-   /* background-color: var(--csblack);
-  border:none;
-  color: var(--cswhite); */
+  background-color: var(--csbtnhoverblack) 
+}
+.btn-default-outline:active{
+  background-color: var(--csbtnhoverblackactve) 
 }
 .availability-wrapper {
   display: flex;
@@ -526,8 +546,14 @@ ul.rute>li{
     color:white;
 }
 .project-card{
-    border: 1px solid var(--cswhite2); 
+    border: 2px solid var(--cswhite2); 
     background-color:var(--cswhite) ;
+    transition: 0.25s;
+    
+}
+.project-card:hover{
+   
+  border: 2px solid #52FFD0; 
     
 }
 .project-image{
@@ -678,6 +704,7 @@ ul.rute>li{
 .mb-4 { margin-bottom: 1rem; }
 .mt-4 { margin-top: 1rem; }
 .mr-4{ margin-right: 1rem; } 
+.mr-6{ margin-right: 1.5rem; } 
 .my-4{margin:1rem 0;}
 .mr-2{ margin-right: 0.5rem; }
 .mb-2{ margin-bottom: 0.5rem; }

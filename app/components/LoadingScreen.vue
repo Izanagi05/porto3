@@ -3,7 +3,7 @@
     id="loadingScreen"
     class="loading-screen"
     :class="{ hide: isHidden }"
-  >n
+  >
     <div class="loading-text-wrap">
       <h1
         ref="loadingGreeting"

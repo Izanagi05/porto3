@@ -1,6 +1,6 @@
 <template>
   <div class="">
-    <div class="availability-wrapper ">
+    <div class="availability-wrapper">
       <span class="availability-badge p-2">
         <span class="availability-dot">
           <span class="availability-dot-ping"></span>
@@ -9,7 +9,7 @@
         Available for Internship, Freelance & Collaboration
       </span>
     </div>
-    <div class="flex">
+    <div class="flex" v-if="lgAndUp">
       <h1 class="mb-2">Hey buddy 👋, Im&nbsp;</h1>
       <ScrambleText
         tag="h1"
@@ -19,7 +19,20 @@
         :interval-max="7500"
       />
     </div>
-    <ul class="mb-4 flex text-gray2" style="list-style: none">
+    <div class="" v-else>
+      <h1 class="mb-2">Hey buddy 👋,</h1>
+<div class="flex">
+  <h1 class="mb-2">Im&nbsp;</h1>
+  <ScrambleText
+        tag="h1"
+        text="Izanagi"
+        class="mb-4"
+        :interval-min="1000"
+        :interval-max="7500"
+        />
+      </div>
+    </div>
+    <ul :class="[lgAndUp?'':'justify-between','mb-4 flex text-gray2']" style="list-style: none">
       <li class="mr-2 flex items-center">
         <svg
           width="15"
@@ -50,34 +63,32 @@
         </svg>
         <span> Based in Indonesia </span>
       </li>
-    </ul> 
+    </ul>
     <p class="text-justify mb-4 text-csblack">
-    I am a Software Engineering student passionate about building software and continuously learning new technologies. Beyond writing code, I enjoy exploring open-source projects, studying software architecture, and understanding the complete software lifecycle. I actively follow industry trends, engage with developer communities, and believe that every challenge and failure is an opportunity to grow into a better engineer.
+      I am a Software Engineering student passionate about building software and
+      continuously learning new technologies. Beyond writing code, I enjoy
+      exploring open-source projects, studying software architecture, and
+      understanding the complete software lifecycle. I actively follow industry
+      trends, engage with developer communities, and believe that every
+      challenge and failure is an opportunity to grow into a better engineer.
     </p>
     <br />
     <div class="line"></div>
     <div class="mt-4">
       <h3 class="mb-2 flex items-center">
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 15 15"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          class="size-5"
-        >
-          <path
-            d="M13.15 7.49998C13.15 4.66458 10.9402 1.84998 7.50002 1.84998C4.7217 1.84998 3.34851 3.90636 2.76336 4.99997H4.5C4.77614 4.99997 5 5.22383 5 5.49997C5 5.77611 4.77614 5.99997 4.5 5.99997H1.5C1.22386 5.99997 1 5.77611 1 5.49997V2.49997C1 2.22383 1.22386 1.99997 1.5 1.99997C1.77614 1.99997 2 2.22383 2 2.49997V4.31318C2.70453 3.07126 4.33406 0.849976 7.50002 0.849976C11.5628 0.849976 14.15 4.18537 14.15 7.49998C14.15 10.8146 11.5628 14.15 7.50002 14.15C5.55618 14.15 3.93778 13.3808 2.78548 12.2084C2.16852 11.5806 1.68668 10.839 1.35816 10.0407C1.25306 9.78536 1.37488 9.49315 1.63024 9.38806C1.8856 9.28296 2.17781 9.40478 2.2829 9.66014C2.56374 10.3425 2.97495 10.9745 3.4987 11.5074C4.47052 12.4963 5.83496 13.15 7.50002 13.15C10.9402 13.15 13.15 10.3354 13.15 7.49998ZM7 10V5.00001H8V10H7Z"
-            fill="currentColor"
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-          ></path>
-        </svg>
-        &nbsp; Work Experience
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="currentColor" d="M12 21q-3.15 0-5.575-1.912T3.275 14.2q-.1-.375.15-.687t.675-.363q.4-.05.725.15t.45.6q.6 2.25 2.475 3.675T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H8q.425 0 .713.288T9 9t-.288.713T8 10H4q-.425 0-.712-.288T3 9V5q0-.425.288-.712T4 4t.713.288T5 5v1.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m1-9.4l2.5 2.5q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-2.8-2.8q-.15-.15-.225-.337T11 11.975V8q0-.425.288-.712T12 7t.713.288T13 8z" />
+</svg>
+
+        &nbsp;Work Experience
       </h3>
-      <p class="mb-4 text-gray2">A summary of my professional, academic, and project experiences that have shaped my journey as a Software Engineer.</p>
+      <p class="mb-4 text-gray2">
+        A summary of my professional, academic, and project experiences that
+        have shaped my journey as a Software Engineer.
+      </p>
       <br />
-      <div class="timeline">
+      <div class="timeline mb-4">
         <div
           v-for="(experience, index) in experiences"
           :key="index"
@@ -106,108 +117,95 @@
           </div>
         </div>
       </div>
-      <br />
+      <!-- <br /> -->
       <div class="line"></div>
     </div>
     <div class="mt-4">
       <h3 class="mb-2 flex items-center">
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 15 15"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          class="size-5"
-        >
-          <path
-            d="M9.96424 2.68571C10.0668 2.42931 9.94209 2.13833 9.6857 2.03577C9.4293 1.93322 9.13832 2.05792 9.03576 2.31432L5.03576 12.3143C4.9332 12.5707 5.05791 12.8617 5.3143 12.9642C5.5707 13.0668 5.86168 12.9421 5.96424 12.6857L9.96424 2.68571ZM3.85355 5.14646C4.04882 5.34172 4.04882 5.6583 3.85355 5.85356L2.20711 7.50001L3.85355 9.14646C4.04882 9.34172 4.04882 9.6583 3.85355 9.85356C3.65829 10.0488 3.34171 10.0488 3.14645 9.85356L1.14645 7.85356C0.951184 7.6583 0.951184 7.34172 1.14645 7.14646L3.14645 5.14646C3.34171 4.9512 3.65829 4.9512 3.85355 5.14646ZM11.1464 5.14646C11.3417 4.9512 11.6583 4.9512 11.8536 5.14646L13.8536 7.14646C14.0488 7.34172 14.0488 7.6583 13.8536 7.85356L11.8536 9.85356C11.6583 10.0488 11.3417 10.0488 11.1464 9.85356C10.9512 9.6583 10.9512 9.34172 11.1464 9.14646L12.7929 7.50001L11.1464 5.85356C10.9512 5.6583 10.9512 5.34172 11.1464 5.14646Z"
-            fill="currentColor"
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-          ></path>
-        </svg>
-        &nbsp; Services
-      </h3>
-      <p class="">I help transform ideas into modern, maintainable, and scalable software solutions with a strong focus on backend architecture and user experience.</p>
-      <br />
-      <div class="grid grid-cols-12">
-  <div
-    v-for="service in services"
-    :key="service.title"
-    class="col-span-12 md:col-span-6"
-  >
-    <h3 class="mb-2">
-      {{ service.title }}
-    </h3>
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="currentColor" d="M12 8a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m-2 12c-.25 0-.46-.18-.5-.42l-.37-2.65c-.63-.25-1.17-.59-1.69-.99l-2.49 1.01c-.22.08-.49 0-.61-.22l-2-3.46a.493.493 0 0 1 .12-.64l2.11-1.66L4.5 12l.07-1l-2.11-1.63a.493.493 0 0 1-.12-.64l2-3.46c.12-.22.39-.31.61-.22l2.49 1c.52-.39 1.06-.73 1.69-.98l.37-2.65c.04-.24.25-.42.5-.42h4c.25 0 .46.18.5.42l.37 2.65c.63.25 1.17.59 1.69.98l2.49-1c.22-.09.49 0 .61.22l2 3.46c.13.22.07.49-.12.64L19.43 11l.07 1l-.07 1l2.11 1.63c.19.15.25.42.12.64l-2 3.46c-.12.22-.39.31-.61.22l-2.49-1c-.52.39-1.06.73-1.69.98l-.37 2.65c-.04.24-.25.42-.5.42zm1.25-18l-.37 2.61c-1.2.25-2.26.89-3.03 1.78L5.44 7.35l-.75 1.3L6.8 10.2a5.55 5.55 0 0 0 0 3.6l-2.12 1.56l.75 1.3l2.43-1.04c.77.88 1.82 1.52 3.01 1.76l.37 2.62h1.52l.37-2.61c1.19-.25 2.24-.89 3.01-1.77l2.43 1.04l.75-1.3l-2.12-1.55c.4-1.17.4-2.44 0-3.61l2.11-1.55l-.75-1.3l-2.41 1.04a5.42 5.42 0 0 0-3.03-1.77L12.75 4z" />
+</svg>
 
-    <p class="text-gray2">
-      {{ service.description }}
-    </p>
-  </div>
-</div>
+        &nbsp;Services
+      </h3>
+      <p class="">
+        I help transform ideas into modern, maintainable, and scalable software
+        solutions with a strong focus on backend architecture and user
+        experience.
+      </p>
+      <br />
+      <div class="grid grid-cols-12 gap-4 mt-4">
+        <div
+          v-for="service in services"
+          :key="service.title"
+          class="col-span-12 md:col-span-6"
+        >
+          <h3 class="mb-2">
+            {{ service.title }}
+          </h3>
+
+          <p class="text-gray2">
+            {{ service.description }}
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup  lang="ts">
 useSeoMeta({
-  title: 'Izanagi Faris Aslam | Software Engineer',
- description:
-'Portfolio of Izanagi Faris Aslam, a Software Engineering student specializing in backend and full stack development with Laravel, Nuxt, PostgreSQL, and modern web technologies.',
- keywords:
-    'Software Engineer, Backend Developer, Full Stack Developer, Laravel Developer, Nuxt Developer, PostgreSQL, REST API, Web Developer Portfolio, Indonesia',
-  ogTitle: 'Izanagi Faris Aslam | Software Engineer',
+  title: "Izanagi Faris Aslam | Software Engineer",
+  description:
+    "Portfolio of Izanagi Faris Aslam, a Software Engineering student specializing in backend and full stack development with Laravel, Nuxt, PostgreSQL, and modern web technologies.",
+  keywords:
+    "Software Engineer, Backend Developer, Full Stack Developer, Laravel Developer, Nuxt Developer, PostgreSQL, REST API, Web Developer Portfolio, Indonesia",
+  ogTitle: "Izanagi Faris Aslam | Software Engineer",
   ogDescription:
-    'Portfolio, services, and experience in backend and full stack development.',
-  ogImage: '/og-image.png',
-  twitterCard: 'summary_large_image',
-})
+    "Portfolio, services, and experience in backend and full stack development.",
+  ogImage: "/og-image.png",
+  twitterCard: "summary_large_image",
+});
 const experiences = [
   {
-    company: "PT Blablabla",
-    location: "Indonesia",
-    period: "Maret 2026 - Present",
-    position: "Backend Developer",
+    company: "PT Traspac Makmur Sejahtera",
+    location: "Jakarta, Indonesia",
+    period: "Desember 2022 - Maret 2023",
+    position: "Web Developer, UI/UX Design",
   },
   {
-    company: "PT mencari cinta",
-    location: "Indonesia",
-    period: "Januari 2025 - Februari 2026",
-    position: "Fullstack Developer",
+    company: "PT Traspac Makmur Sejahtera",
+    location: "Jakarta, Indonesia",
+    period: "Juli 2023 - Oktober 2023",
+    position: "Web Developer, UI/UX Design, Web Tester",
   },
+];const services = [
   {
-    company: "Freelance",
-    location: "Remote",
-    period: "2024 - 2025",
-    position: "Frontend Developer",
-  },
-];
-const services = [
-  {
-    title: "Backend Development",
+    title: "Backend Web Development",
     icon: "backend",
     description:
-      "Designing REST APIs, authentication systems, database architecture, and server-side applications using Laravel and PostgreSQL.",
+      "Building REST APIs, authentication systems, role-based authorization, ORM relationships, caching strategies, background jobs, and scalable backend architectures.",
   },
   {
-    title: "Full Stack Development",
+    title: "Full Stack Web Development",
     icon: "stack",
     description:
-      "Building responsive web applications with Nuxt, Vue, Laravel, and modern development practices from frontend to backend.",
-  },
-  {
-    title: "UI & Product Design",
-    icon: "figma",
-    description:
-      "Creating clean interfaces and interactive user experiences with Figma while keeping usability and developer implementation in mind.",
+      "Developing responsive web applications with modern frontend architecture, state management, API integration, form validation, and optimized user experiences.",
   },
   {
     title: "Database Design",
     icon: "database",
     description:
-      "Designing efficient relational database structures with PostgreSQL and MySQL that prioritize maintainability and scalability.",
+      "Designing normalized database schemas, defining relationships, indexing, query optimization, migrations, and data modeling for scalable applications.",
   },
-]
+  {
+    title: "UI & Product Design",
+    icon: "figma",
+    description:
+      "Designing user-centered interfaces, interactive prototypes, design systems, and developer-friendly UI components with a focus on usability.",
+  },
+];
 
 // const startExperience = async () => {
 //   navigateTo("/video");
