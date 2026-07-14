@@ -9,7 +9,7 @@ export default defineNuxtConfig({
   css:['~/assets/css/default.css'],
 
     site: {
-    url: 'https://izanagifaris.my.id',
+    url: 'https://www.izanagifaris.my.id/',
     name: 'Izanagi Faris Aslam',
     description:
       'Portfolio of Izanagi Faris Aslam, a Software Engineer student focused on backend and full stack development using Laravel, Nuxt, PostgreSQL, and modern web technologies.',
@@ -22,13 +22,13 @@ export default defineNuxtConfig({
       name: 'Izanagi Faris Aslam',
       givenName: 'Izanagi',
       familyName: 'Faris Aslam',
-      url: 'https://izanagifaris.my.id',
+      url: 'https://www.izanagifaris.my.id/',
       jobTitle: 'Software Engineer',
       description:
         'Software Engineer student focused on backend and full stack development.',
       sameAs: [
-        'https://github.com/USERNAME',
-        'https://linkedin.com/in/USERNAME',
+        'https://github.com/izanagi05',
+        'https://linkedin.com/in/izanagi-faris-aslam-2b81842a2',
       ],
     },
   },

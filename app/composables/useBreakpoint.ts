@@ -1,23 +1,28 @@
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted } from "vue"
 
 export const useBreakpoint = () => {
-  const width = ref(0);
+  const width = useState<number>("breakpoint-width", () => 0)
+  const isClientReady = useState<boolean>("breakpoint-ready", () => false)
 
   const update = () => {
-    width.value = window.innerWidth;
-  };
+    if (!import.meta.client) return
+    width.value = window.innerWidth
+  }
 
   onMounted(() => {
-    update();
-    window.addEventListener("resize", update);
-  });
+    update()
+    isClientReady.value = true
+    window.addEventListener("resize", update)
+  })
 
   onUnmounted(() => {
-    window.removeEventListener("resize", update);
-  });
+    if (!import.meta.client) return
+    window.removeEventListener("resize", update)
+  })
 
   return {
     width,
+    isClientReady,
 
     xs: computed(() => width.value < 640),
     sm: computed(() => width.value >= 640 && width.value < 768),
@@ -37,5 +42,5 @@ export const useBreakpoint = () => {
     mobile: computed(() => width.value < 768),
     tablet: computed(() => width.value >= 768 && width.value < 1024),
     desktop: computed(() => width.value >= 1024),
-  };
-};
+  }
+}
