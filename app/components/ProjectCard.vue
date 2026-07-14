@@ -1,5 +1,5 @@
 <template>
-  <article class="project-card p-4 rounded-2xl col-span-6"  @click="$emit('open',project)">
+  <article  :class="[lgAndUp?'col-span-6':'col-span-12','project-card p-4 rounded-2xl']"  @click="$emit('open',project)">
     <img
       :src="project.image"
       class="project-image"
@@ -44,6 +44,8 @@
 </template>
 
 <script setup lang="ts">
+
+const { lgAndUp } = useBreakpoint();
 defineProps<{
   project:any
 }>()

@@ -12,13 +12,10 @@
       >
         {{ currentGreeting }}
       </h1>
-
-      <!-- <p class="loading-sub">
-        Transisi singkat sebelum masuk ke halaman utama.
-      </p> -->
     </div>
   </div>
 </template>
+
 <script setup>
 import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
 
@@ -89,18 +86,18 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
 
-  background: var(--bg);
+  background: var(--cswhite);
 
   transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease,
-    transform 0.3s ease;
+    opacity 0.35s ease,
+    visibility 0.35s ease,
+    transform 0.35s ease;
 }
 
 .loading-screen.hide {
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.02);
+  transform: scale(1.01);
   pointer-events: none;
 }
 
@@ -110,18 +107,21 @@ onBeforeUnmount(() => {
 
 .loading-title {
   position: relative;
-
   display: inline-block;
 
-  font-size: 4rem;
-  font-weight: 800;
+  font-family: "SF Pro Text", sans-serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 700;
+
+  color: var(--csblack);
 
   text-transform: uppercase;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.06em;
   line-height: 1;
 
   isolation: isolate;
 }
+
 .loading-title::before,
 .loading-title::after {
   content: attr(data-text);
@@ -130,21 +130,20 @@ onBeforeUnmount(() => {
   inset: 0;
 
   opacity: 0;
-
   pointer-events: none;
 
-  color: var(--text);
-
-  mix-blend-mode: screen;
+  color: var(--csblack);
 }
 
 .loading-title.is-glitching::before {
   opacity: 1;
+  color: #52FFD0;
   animation: loading-glitch-a 160ms steps(2, end) 1;
 }
 
 .loading-title.is-glitching::after {
   opacity: 1;
+  color: #7dd3fc;
   animation: loading-glitch-b 160ms steps(2, end) 1;
 }
 
@@ -152,35 +151,22 @@ onBeforeUnmount(() => {
   animation: loading-core 160ms steps(2, end) 1;
 }
 
-.loading-sub {
-  margin-top: 12px;
-
-  color: var(--muted);
-
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-}
 @keyframes loading-core {
   0% {
     transform: translate(0);
   }
-
   20% {
     transform: translate(-2px, 1px);
   }
-
   40% {
     transform: translate(2px, -1px);
   }
-
   60% {
     transform: translate(-1px, 2px);
   }
-
   80% {
     transform: translate(1px, -2px);
   }
-
   100% {
     transform: translate(0);
   }
@@ -191,17 +177,14 @@ onBeforeUnmount(() => {
     transform: translate(0);
     opacity: 0.8;
   }
-
   25% {
     transform: translate(-4px, -2px);
     opacity: 0.5;
   }
-
   50% {
     transform: translate(4px, 2px);
     opacity: 0.7;
   }
-
   100% {
     transform: translate(0);
     opacity: 0;
@@ -213,17 +196,14 @@ onBeforeUnmount(() => {
     transform: translate(0);
     opacity: 0.8;
   }
-
   25% {
     transform: translate(4px, 2px);
     opacity: 0.5;
   }
-
   50% {
     transform: translate(-4px, -2px);
     opacity: 0.7;
   }
-
   100% {
     transform: translate(0);
     opacity: 0;

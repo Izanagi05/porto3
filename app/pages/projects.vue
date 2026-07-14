@@ -24,16 +24,16 @@
     </p>
     <div class="line"></div>
     <br />
-    <!-- <p>Filter</p> --><div class="grid grid-cols-12 gap-8 mb-6">
-        <div class="col-span-2">
-        <select v-model="selectedYear" class="project-select">
+    <!-- <p>Filter</p> --><div class="grid grid-cols-12  mb-6">
+        <div class="col-span-2 mr-4">
+        <select v-model="selectedYear" :class="[lgAndUp?'p-2':'p-1','project-select']">
           <option v-for="year in years" :key="year" :value="year">
             {{ year }}
           </option>
         </select>
       </div>
       <div class="col-span-10">
-        <div class="project-search">
+        <div class="project-search p-3">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="18"
@@ -59,12 +59,12 @@
     </div>
     <div class="flex items-center justify-between mb-5">
       <p class="text-gray2 text-sm">
-        Showing {{ displayedProjects.length }} of
-        {{ filteredProjects.length }} projects
+        Showing <strong>{{ displayedProjects.length }}</strong>  of
+        <strong>{{ filteredProjects.length }}</strong> projects
       </p>
     </div>
     
-    <div class="projects grid grid-cols-12 gap-8 mt-4">
+    <div class="projects grid grid-cols-12 gap-4 mt-4">
       <ProjectCard
         v-for="project in displayedProjects"
         :key="project.title"
@@ -105,6 +105,8 @@
 </template>
 
 <script setup lang="ts">
+
+const { lgAndUp, mdAndUp } = useBreakpoint();
 useSeoMeta({
   title: "Projects | Izanagi Faris Aslam",
   description:
@@ -350,9 +352,7 @@ const projects = [
 <style scoped>
 .project-select {
   width: 100%;
-  height: 100%;
-
-  padding: 0.82rem 1rem;
+  height: 100%; 
 
   border: 1px solid var(--grid-color);
   border-radius: 14px;

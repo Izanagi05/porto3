@@ -114,9 +114,6 @@
   </div>
 </div>
     </div>
-
-    <br />
-    <CtaSection />
   </div>
 </template>
 
