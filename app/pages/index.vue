@@ -9,77 +9,45 @@
         Available for Collaboration
       </span>
     </div>
-    <div class="flex" v-if="lgAndUp">
-      <h1 class="mb-2">Hey buddy 👋, Im&nbsp;</h1>
-      <ScrambleText
-        tag="h1"
+
+    <h1 class="mb-2">
+      Hey buddy 👋, I'm&nbsp;<ScrambleText
+        tag="span"
         text="Izanagi"
         class="mb-4"
         :interval-min="1000"
         :interval-max="7500"
       />
-    </div>
-    <div class="" v-else>
-      <h1 class="mb-2">Hey buddy 👋,</h1>
-      <div class="flex" style="font-size: x-large">
-        <h1 class="mb-2">Im&nbsp;</h1>
-        <ScrambleText
-          tag="h1"
-          text="Izanagi"
-          class="mb-4"
-          :interval-min="1000"
-          :interval-max="7500"
-        />
-      </div>
-    </div>
-    <div :class="[ mdAndUp?'':'justify-between','flex mb-4 text-gray2']">
-      <div  :class="['mr-2 flex items-center']">
-        <svg v-if="mdAndUp"
-          width="15"
-          height="15"
-          viewBox="0 0 15 15"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M9.875 7.5C9.875 8.81168 8.81168 9.875 7.5 9.875C6.18832 9.875 5.125 8.81168 5.125 7.5C5.125 6.18832 6.18832 5.125 7.5 5.125C8.81168 5.125 9.875 6.18832 9.875 7.5Z"
-            fill="currentColor"
-          ></path>
+    </h1>
+  <h2 class="flex mb-4 text-gray2" style="font-size: 1rem; font-weight: 400;">
+      <span class="mr-2 flex items-center">
+        <svg v-if="mdAndUp" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.875 7.5C9.875 8.81168 8.81168 9.875 7.5 9.875C6.18832 9.875 5.125 8.81168 5.125 7.5C5.125 6.18832 6.18832 5.125 7.5 5.125C8.81168 5.125 9.875 6.18832 9.875 7.5Z" fill="currentColor"/>
         </svg>
-        <span :style="{
-  fontSize: mdAndUp ? 'normal' : 'small'
-}"> Software Engineer </span>
-      </div>
-      <div :class="['flex items-center']">
-        <svg v-if="mdAndUp"
-          width="15"
-          height="15"
-          viewBox="0 0 15 15"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M9.875 7.5C9.875 8.81168 8.81168 9.875 7.5 9.875C6.18832 9.875 5.125 8.81168 5.125 7.5C5.125 6.18832 6.18832 5.125 7.5 5.125C8.81168 5.125 9.875 6.18832 9.875 7.5Z"
-            fill="currentColor"
-          ></path>
+        Backend & Full Stack Developer
+      </span>
+      <span class="flex items-center">
+        <svg v-if="mdAndUp" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.875 7.5C9.875 8.81168 8.81168 9.875 7.5 9.875C6.18832 9.875 5.125 8.81168 5.125 7.5C5.125 6.18832 6.18832 5.125 7.5 5.125C8.81168 5.125 9.875 6.18832 9.875 7.5Z" fill="currentColor"/>
         </svg>
-        <span :style="{
-  fontSize: mdAndUp ? 'normal' : 'small'
-}"> Based in Indonesia </span>
-      </div>
-    </div>
-    <p class="text-justify mb-4 text-csblack">
-      I am a Software Engineering student passionate about building software and
-      continuously learning new technologies. Beyond writing code, I enjoy
-      exploring open-source projects, studying software architecture, and
-      understanding the complete software lifecycle. I actively follow industry
-      trends, engage with developer communities, and believe that every
-      challenge and failure is an opportunity to grow into a better engineer.
+        Based in Indonesia
+      </span>
+    </h2>
+
+   <p class="text-justify mb-4">
+      I am a Software Engineering student passionate about building modern web applications.
+      My primary stack includes <strong>Laravel</strong> for backend development,
+      <strong>Nuxt JS</strong> for frontend and full stack solutions, and
+      <strong>PostgreSQL</strong> for database design. I enjoy exploring software architecture,
+      REST API design, and the complete software lifecycle — from planning to deployment.
+      I actively engage with developer communities, contribute to open-source, and believe
+      every challenge is an opportunity to grow as a Software Engineer.
     </p>
+
     <br />
     <div class="line"></div>
     <div class="mt-4">
-      <h3 class="mb-2 flex items-center">
+      <h2 class="mb-2 flex items-center">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="30"
@@ -94,7 +62,7 @@
         </svg>
 
         &nbsp;Work Experience
-      </h3>
+      </h2>
       <p class="mb-4 text-gray2">
         A summary of my professional, academic, and project experiences that
         have shaped my journey as a Software Engineer.
@@ -133,7 +101,7 @@
       <div class="line"></div>
     </div>
     <div class="mt-4">
-      <h3 class="mb-2 flex items-center">
+      <h2 class="mb-2 flex items-center">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="30"
@@ -148,7 +116,7 @@
         </svg>
 
         &nbsp;Services
-      </h3>
+      </h2>
       <p class="">
         I help transform ideas into modern, maintainable, and scalable software
         solutions with a strong focus on backend architecture and user
@@ -177,17 +145,17 @@
 <script setup  lang="ts">
 const { lgAndUp, mdAndUp } = useBreakpoint();
 useSeoMeta({
-  title: "Izanagi Faris Aslam | Software Engineer",
+  title: "Izanagi Faris Aslam | Full Stack Developer",
   description:
-    "Portfolio of Izanagi Faris Aslam, a Software Engineering student specializing in backend and full stack development with Laravel, Nuxt, PostgreSQL, and modern web technologies.",
+    "Portfolio of Izanagi Faris Aslam — a Software Engineering student building backend and full stack apps with Laravel, Nuxt, and PostgreSQL.",
   keywords:
-    "Software Engineer, Backend Developer, Full Stack Developer, Laravel Developer, Nuxt Developer, PostgreSQL, REST API, Web Developer Portfolio, Indonesia",
-  ogTitle: "Izanagi Faris Aslam | Software Engineer",
+    "Software Engineer, Backend Developer, Full Stack Developer, Laravel, Nuxt JS, PostgreSQL, REST API, Indonesia",
+  ogTitle: "Izanagi Faris Aslam | Full Stack Developer",
   ogDescription:
-    "Portfolio, services, and experience in backend and full stack development.",
+    "Portfolio, services, and work experience in backend and full stack development with Laravel and Nuxt JS.",
   ogImage: "/og-image.png",
   twitterCard: "summary_large_image",
-});
+})
 const experiences = [
   {
     company: "PT Traspac Makmur Sejahtera",

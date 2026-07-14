@@ -15,13 +15,13 @@
               />
     <br>
     </div>
-    <h3 class="mb-2 flex items-center font-semibold">
+    <h2 class="mb-2 flex items-center font-semibold">
     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
 	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="currentColor" d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1" />
 </svg>
       &nbsp;About Me
-    </h3>
+    </h2>
     <p class="text-gray2 mb-4">
       Learn more about my journey, technical interests, skills, and the
       technologies I use to build modern software.
@@ -45,13 +45,13 @@
     <br />
     <div class="line"></div>
     <div class="skill mt-4 mb-4">
-      <h3 class="mb-2 flex items-center font-semibold">
+      <h2 class="mb-2 flex items-center font-semibold">
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
 	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="currentColor" d="M10.588 21.413Q10 20.825 10 20h4q0 .825-.587 1.413T12 22t-1.412-.587M8 19v-2h8v2zm.25-3q-1.725-1.025-2.738-2.75T4.5 9.5q0-3.125 2.188-5.312T12 2t5.313 2.188T19.5 9.5q0 2.025-1.012 3.75T15.75 16zm.6-2h6.3q1.125-.8 1.738-1.975T17.5 9.5q0-2.3-1.6-3.9T12 4T8.1 5.6T6.5 9.5q0 1.35.613 2.525T8.85 14M12 14" />
 </svg>
         &nbsp;Skils
-      </h3>
+      </h2>
       <p class="text-gray2">Technical skills and tools I have learned and continuously improve through academic projects, personal development, and real-world practice.</p>
     </div>
     <div class="list-skill mb-4">
@@ -84,14 +84,14 @@
     <br />
     <div class="line"></div>
     <div class="skill mt-4 mb-4">
-      <h3 class="mb-2 flex items-center font-semibold">
+      <h2 class="mb-2 flex items-center font-semibold">
        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
 	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="none" stroke="currentColor" stroke-width="1.5" d="m5.212 15.111l-2.687-2.687a.6.6 0 0 1 0-.848l2.687-2.687a.6.6 0 0 1 .848 0l2.687 2.687a.6.6 0 0 1 0 .848L6.06 15.111a.6.6 0 0 1-.848 0Zm6.364 6.364l-2.687-2.687a.6.6 0 0 1 0-.849l2.687-2.687a.6.6 0 0 1 .848 0l2.687 2.687a.6.6 0 0 1 0 .849l-2.687 2.687a.6.6 0 0 1-.848 0Zm0-12.727L8.889 6.06a.6.6 0 0 1 0-.848l2.687-2.687a.6.6 0 0 1 .848 0l2.687 2.687a.6.6 0 0 1 0 .848l-2.687 2.688a.6.6 0 0 1-.848 0Zm6.364 6.363l-2.687-2.687a.6.6 0 0 1 0-.848l2.687-2.687a.6.6 0 0 1 .848 0l2.687 2.687a.6.6 0 0 1 0 .848l-2.687 2.687a.6.6 0 0 1-.848 0Z" />
 </svg>
 
         &nbsp;Tech Stack
-      </h3>
+      </h2>
       <p class="text-gray2">These are the technologies I frequently use and continue exploring to build reliable, maintainable, and scalable software solutions.</p>
       <div class="tech-stack mt-4">
   <div
@@ -121,9 +121,9 @@
 
 const { smAndDown } = useBreakpoint();
 useSeoMeta({
-  title: 'About | Izanagi Faris Aslam',
+  title: 'About | Izanagi Faris Aslam', 
   description:
-    'Learn more about Izanagi Faris Aslam, a Software Engineering student specializing in backend and full stack development, software architecture, continuous learning, and modern web technologies.',
+    'About Izanagi Faris Aslam — Software Engineering student specializing in Laravel, Nuxt JS, and PostgreSQL for backend and full stack web development.', 
   keywords:
     'About Izanagi Faris Aslam, Software Engineering Student, Backend Developer, Full Stack Developer, Laravel, Nuxt, PostgreSQL, REST API, Software Architecture, Web Development',
   ogTitle:

@@ -73,9 +73,10 @@ import { ref } from "vue";
 import axios from "axios";
 
 useSeoMeta({
-  title: "Contact | Izanagi Faris Aslam",
+   title: "Contact | Izanagi Faris Aslam", 
   description:
-    "Get in touch with Izanagi Faris Aslam for collaboration, freelance work, internship opportunities, or software engineering discussions.",
+    "Contact Izanagi Faris Aslam for collaboration, freelance work, internship, or software engineering discussions.",
+  
   keywords:
     "Contact Izanagi Faris Aslam, Software Engineer Contact, Freelance Developer, Internship, Collaboration, Backend Developer, Full Stack Developer",
   ogTitle: "Contact | Izanagi Faris Aslam",

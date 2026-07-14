@@ -131,9 +131,9 @@
 import { useSeoMeta } from "#imports";
 import { useBreakpoint } from "~/composables/useBreakpoint";
 useSeoMeta({
-  title: "Certificates | Izanagi Faris Aslam",
+   title: "Certificates | Izanagi Faris Aslam", 
   description:
-    "Explore certifications and completed courses by Izanagi Faris Aslam, covering software engineering, backend development, full stack development, AI, and modern web technologies.",
+    "Certifications and completed courses by Izanagi Faris Aslam covering software engineering, backend development, AI, and modern web technologies.",
   keywords:
     "Certificates, Course Certificates, Software Engineering Certificates, Laravel Certificate, Nuxt Certificate, Backend Development, Web Development Courses",
   ogTitle: "Certificates | Izanagi Faris Aslam",

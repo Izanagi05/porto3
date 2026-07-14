@@ -63,6 +63,7 @@ html.dark{
     src: url("~/assets/fonts/JetBrainsMono-Light.ttf") format("opentype");
     font-weight: 300;
     font-style: normal;
+     font-display: swap;
 }
 
 @font-face {
@@ -70,6 +71,7 @@ html.dark{
     src: url("~/assets/fonts/JetBrainsMono-Regular.ttf") format("opentype");
     font-weight: 400;
     font-style: normal;
+     font-display: swap;
 }
 
 @font-face {
@@ -77,6 +79,7 @@ html.dark{
     src: url("~/assets/fonts/JetBrainsMono-Medium.ttf") format("opentype");
     font-weight: 500;
     font-style: normal;
+     font-display: swap;
 }
 
 @font-face {
@@ -84,6 +87,7 @@ html.dark{
     src: url("~/assets/fonts/JetBrainsMono-SemiBold.ttf") format("opentype");
     font-weight: 600;
     font-style: normal;
+     font-display: swap;
 }
 
 @font-face {
@@ -91,6 +95,7 @@ html.dark{
     src: url("~/assets/fonts/JetBrainsMono-Bold.ttf") format("opentype");
     font-weight: 700;
     font-style: normal;
+     font-display: swap;
 }
  
 @font-face {
@@ -98,12 +103,14 @@ html.dark{
     src: url("~/assets/fonts/SourceCodePro-Medium.ttf") format("opentype");
     font-weight: 500;
     font-style: normal;
+     font-display: swap;
 }
 @font-face {
     font-family: "Source Code Pro";
     src: url("~/assets/fonts/SourceCodePro-Regular.ttf") format("opentype");
     font-weight: 400;
     font-style: normal;
+     font-display: swap;
 }
 html{
    background-color: var(--cswhite);

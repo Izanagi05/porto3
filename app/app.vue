@@ -137,32 +137,30 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue"
-
-useSeoMeta({
-  title: "Izanagi Faris Aslam | Backend & Full Stack Developer Portfolio",
+useSeoMeta({ 
+  title: "Izanagi Faris Aslam | Full Stack Developer",
+ 
   description:
-    "Portfolio of Izanagi Faris Aslam, a Software Engineering student focused on Laravel, Nuxt, PostgreSQL, backend systems, and modern full stack web development.",
+    "Portfolio of Izanagi Faris Aslam — Software Engineering student building backend and full stack apps with Laravel, Nuxt, and PostgreSQL.",
   author: "Izanagi Faris Aslam",
   creator: "Izanagi Faris Aslam",
   publisher: "Izanagi Faris Aslam",
   robots: "index, follow",
   twitterCard: "summary_large_image",
+  ogTitle: "Izanagi Faris Aslam | Full Stack Developer",
+  ogDescription:
+    "Portfolio of Izanagi Faris Aslam — Software Engineering student building backend and full stack apps with Laravel, Nuxt, and PostgreSQL.",
   ogImage: "/og-image.png",
 })
 
 useHead({
-  htmlAttrs: {
-    lang: "en",
-  },
+  htmlAttrs: { lang: "en" },
   link: [
     { rel: "canonical", href: "https://www.izanagifaris.my.id/" },
     { rel: "icon", href: "/favicon.ico" },
-    {
-      rel: "apple-touch-icon",
-      sizes: "180x180",
-      href: "/apple-touch-icon.png",
-    },
-  ],
+    { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" }, 
+    { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
+  ], 
 })
 
 const { lgAndUp } = useBreakpoint()
