@@ -1,19 +1,20 @@
+
 <template>
   <div>
     <div class="grid-bg"></div>
+
     <NavBar />
 
     <div
       class="container grid grid-cols-12 cs-pt cs-pb"
       style="min-height: 100vh"
-    >
-      <div class="col-span-2" v-if="lgAndUp">
+    > 
+      <div class="hidden lg:block lg:col-span-2">
         <div class="sidebar gap-4">
           <a
             href="https://id.linkedin.com/in/izanagi-faris-aslam-2b81842a2"
             target="_blank"
             rel="noopener noreferrer"
-            class=""
           >
             <div class="icon-cta rounded-full p-2">
               <svg
@@ -35,11 +36,9 @@
             href="https://github.com/Izanagi05/"
             target="_blank"
             rel="noopener noreferrer"
-            class=""
           >
             <div class="icon-cta rounded-full p-2">
               <svg
-                class=""
                 xmlns="http://www.w3.org/2000/svg"
                 width="36"
                 height="36"
@@ -58,7 +57,6 @@
             href="https://www.instagram.com/zaa.frsslm"
             target="_blank"
             rel="noopener noreferrer"
-            class=""
           >
             <div class="icon-cta rounded-full p-2">
               <svg
@@ -80,7 +78,6 @@
             href="mailto:izanagifarisaslam5@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
-            class=""
           >
             <div class="icon-cta rounded-full p-2">
               <svg
@@ -92,21 +89,20 @@
                 <path d="M0 0h24v24H0z" fill="none" />
                 <path
                   fill="currentColor"
-                  d="M20 18h-2V9.25L12 13L6 9.25V18H4V6h1.2l6.8 4.25L18.8 6H20m0-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"
+                  d="M20 18h-2V9.25L12 13L6 9.25V18H4V6h1.2l6.8 4.25L18.8 6H20m0-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16c1.11 0 2-.89 2-2V6a2 2 0 0 0-2-2"
                 />
               </svg>
             </div>
           </a>
         </div>
-      </div>
-
-      <div :class="[lgAndUp ? 'col-span-7 px-4' : 'col-span-12 px-2', ' ']">
+      </div> 
+      <div class="col-span-12 px-2 lg:col-span-7 lg:px-6">
         <NuxtPage />
-      </div>
-
-      <div class="col-span-3" style="position: relative" v-if="lgAndUp">
+      </div> 
+      <div class="hidden lg:block lg:col-span-3 relative">
         <div class="sidebar">
           <div class="flex items"></div>
+
           <HoloCard
             name="Izanagi Faris Aslam"
             eyebrow="◈ zaasunivers 2.0 ◈"
@@ -119,6 +115,7 @@
             logoText=""
             yearNumber="4"
           />
+
           <a
             @click="downloadCV"
             class="project-link btn-default font-medium px-4 py-3 rounded-2xl mt-4"
@@ -130,66 +127,74 @@
     </div>
 
     <Footer />
-
-    <LoadingScreen v-if="showLoading" class="loading-overlay" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue"
-useSeoMeta({ 
+import { ref } from "vue"
+
+useSeoMeta({
   title: "Izanagi Faris Aslam | Full Stack Developer",
- 
+
   description:
     "Portfolio of Izanagi Faris Aslam — Software Engineering student building backend and full stack apps with Laravel, Nuxt, and PostgreSQL.",
+
   author: "Izanagi Faris Aslam",
   creator: "Izanagi Faris Aslam",
   publisher: "Izanagi Faris Aslam",
+
   robots: "index, follow",
+
   twitterCard: "summary_large_image",
+
   ogTitle: "Izanagi Faris Aslam | Full Stack Developer",
+
   ogDescription:
     "Portfolio of Izanagi Faris Aslam — Software Engineering student building backend and full stack apps with Laravel, Nuxt, and PostgreSQL.",
+
   ogImage: "/og-image.png",
 })
 
 useHead({
-  htmlAttrs: { lang: "en" },
+  htmlAttrs: {
+    lang: "en",
+  },
+
   link: [
-    { rel: "canonical", href: "https://www.izanagifaris.my.id/" },
-    { rel: "icon", href: "/favicon.ico" },
-    { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" }, 
-    { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
-  ], 
+    {
+      rel: "canonical",
+      href: "https://www.izanagifaris.my.id/",
+    },
+
+    {
+      rel: "icon",
+      href: "/favicon.ico",
+    },
+
+    {
+      rel: "apple-touch-icon",
+      sizes: "180x180",
+      href: "/apple-touch-icon.png",
+    },
+
+    {
+      rel: "preconnect",
+      href: "https://fonts.gstatic.com",
+      crossorigin: "",
+    },
+  ],
 })
-
-const { lgAndUp } = useBreakpoint()
-
-const showLoading = ref(true)
 
 const downloadCV = () => {
   const link = document.createElement("a")
+
   link.href = "/cv/Izanagi-Faris-Aslam-CV.pdf"
   link.download = "Izanagi-Faris-Aslam-CV.pdf"
+
   document.body.appendChild(link)
+
   link.click()
+
   document.body.removeChild(link)
 }
-
-onMounted(() => {
-  setTimeout(() => {
-    showLoading.value = false
-  }, 1600)
-})
 </script>
-
-<style scoped>
-.loading-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-</style>

@@ -1,7 +1,7 @@
 <template>
   <div class="">
     <div class="availability-wrapper">
-      <span class="availability-badge p-2">
+      <span class="availability-badge p-2 rounded-full">
         <span class="availability-dot">
           <span class="availability-dot-ping"></span>
           <span class="availability-dot-core"></span>
@@ -19,29 +19,50 @@
         :interval-max="7500"
       />
     </h1>
-  <h2 class="flex mb-4 text-gray2" style="font-size: 1rem; font-weight: 400;">
+    <h2 class="flex mb-4 text-gray2" style="font-size: 1rem; font-weight: 400">
       <span class="mr-2 flex items-center">
-        <svg v-if="mdAndUp" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M9.875 7.5C9.875 8.81168 8.81168 9.875 7.5 9.875C6.18832 9.875 5.125 8.81168 5.125 7.5C5.125 6.18832 6.18832 5.125 7.5 5.125C8.81168 5.125 9.875 6.18832 9.875 7.5Z" fill="currentColor"/>
+        <svg
+          v-if="mdAndUp"
+          width="15"
+          height="15"
+          viewBox="0 0 15 15"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M9.875 7.5C9.875 8.81168 8.81168 9.875 7.5 9.875C6.18832 9.875 5.125 8.81168 5.125 7.5C5.125 6.18832 6.18832 5.125 7.5 5.125C8.81168 5.125 9.875 6.18832 9.875 7.5Z"
+            fill="currentColor"
+          />
         </svg>
         Backend & Full Stack Developer
       </span>
       <span class="flex items-center">
-        <svg v-if="mdAndUp" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M9.875 7.5C9.875 8.81168 8.81168 9.875 7.5 9.875C6.18832 9.875 5.125 8.81168 5.125 7.5C5.125 6.18832 6.18832 5.125 7.5 5.125C8.81168 5.125 9.875 6.18832 9.875 7.5Z" fill="currentColor"/>
+        <svg
+          v-if="mdAndUp"
+          width="15"
+          height="15"
+          viewBox="0 0 15 15"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M9.875 7.5C9.875 8.81168 8.81168 9.875 7.5 9.875C6.18832 9.875 5.125 8.81168 5.125 7.5C5.125 6.18832 6.18832 5.125 7.5 5.125C8.81168 5.125 9.875 6.18832 9.875 7.5Z"
+            fill="currentColor"
+          />
         </svg>
         Based in Indonesia
       </span>
     </h2>
 
-   <p class="text-justify mb-4">
-      I am a Software Engineering student passionate about building modern web applications.
-      My primary stack includes <strong>Laravel</strong> for backend development,
-      <strong>Nuxt JS</strong> for frontend and full stack solutions, and
-      <strong>PostgreSQL</strong> for database design. I enjoy exploring software architecture,
-      REST API design, and the complete software lifecycle — from planning to deployment.
-      I actively engage with developer communities, contribute to open-source, and believe
-      every challenge is an opportunity to grow as a Software Engineer.
+    <p class="text-justify mb-4">
+      I am a Software Engineering student passionate about building modern web
+      applications. My primary stack includes <strong>Laravel</strong> for
+      backend development, <strong>Nuxt JS</strong> for frontend and full stack
+      solutions, and <strong>PostgreSQL</strong> for database design. I enjoy
+      exploring software architecture, REST API design, and the complete
+      software lifecycle — from planning to deployment. I actively engage with
+      developer communities, contribute to open-source, and believe every
+      challenge is an opportunity to grow as a Software Engineer.
     </p>
 
     <br />
@@ -101,6 +122,38 @@
       <div class="line"></div>
     </div>
     <div class="mt-4">
+      <h2 class="mb-2 flex items-center font-semibold">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+        >
+          <path d="M0 0h24v24H0z" fill="none" />
+          <path
+            fill="currentColor"
+            d="M6 4h12v16H6zM8 6v12h8V6zm2 2h4v2h-4zm0 4h4v2h-4z"
+          />
+        </svg>
+
+        &nbsp;Recent Learnings
+      </h2>
+
+      <p class="text-gray2 mb-4">
+        Technologies and topics I'm currently exploring to level up my skills.
+      </p>
+      <div class="recent-learnings">
+        <div
+          v-for="tech in recentLearnings"
+          :key="tech.name"
+          class="skill-item rounded-2xl mr-4 py-3 px-6"
+        >
+          <!-- <img :src="'/img/icon/' + tech.icon" height="20" class="mr-2" /> -->
+          <p class="text-gray">{{ tech.name }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4">
       <h2 class="mb-2 flex items-center">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -127,8 +180,25 @@
         <div
           v-for="service in services"
           :key="service.title"
-          class="col-span-12 md:col-span-6"
+          class="col-span-12 md:col-span-6 project-card p-4 rounded-2xl"
         >
+          <div class="availability-wrapper">
+            <span class="availability-badge p-2 rounded-lg">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                class="text-[#0aa37b] service-icon"
+              >
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path
+                  fill="currentColor"
+                  d="m12.89 3l1.96.4L11.11 21l-1.96-.4zm6.7 9L16 8.41V5.58L22.42 12L16 18.41v-2.83zM1.58 12L8 5.58v2.83L4.41 12L8 15.58v2.83z"
+                />
+              </svg>
+            </span>
+          </div>
           <h3 class="mb-2">
             {{ service.title }}
           </h3>
@@ -142,8 +212,34 @@
   </div>
 </template>
 
-<script setup  lang="ts">
+<script setup lang="ts">
 const { lgAndUp, mdAndUp } = useBreakpoint();
+const recentLearnings = [
+  {
+    name: "ML/AI",
+    icon: "react.png",
+  },
+  {
+    name: "React TS",
+    icon: "react.png",
+  },
+  {
+    name: "MCP (Model Context Protocol)",
+    icon: "mcp.png",
+  },
+  {
+    name: "Prompt Engineering (AI)",
+    icon: "ai.png",
+  },
+  {
+    name: "AI Tools (ChatGPT, Claude, etc)",
+    icon: "ai-tools.png",
+  },  
+  {
+    name: "AI Tools (ChatGPT, Claude, etc)",
+    icon: "ai-tools.png",
+  }, 
+];
 useSeoMeta({
   title: "Izanagi Faris Aslam | Full Stack Developer",
   description:
@@ -155,7 +251,7 @@ useSeoMeta({
     "Portfolio, services, and work experience in backend and full stack development with Laravel and Nuxt JS.",
   ogImage: "/og-image.png",
   twitterCard: "summary_large_image",
-})
+});
 const experiences = [
   {
     company: "PT Traspac Makmur Sejahtera",
@@ -195,5 +291,5 @@ const services = [
     description:
       "Designing user-centered interfaces, interactive prototypes, design systems, and developer-friendly UI components with a focus on usability.",
   },
-]; 
+];
 </script>
