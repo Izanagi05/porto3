@@ -9,7 +9,7 @@
       class="container grid grid-cols-12 cs-pt cs-pb"
       style="min-height: 100vh"
     > 
-      <div class="hidden lg:block lg:col-span-2">
+      <div class="hidden lg:block md:block md:col-span-2 lg:col-span-2">
         <div class="sidebar gap-4">
           <a
             href="https://id.linkedin.com/in/izanagi-faris-aslam-2b81842a2"
@@ -99,7 +99,7 @@
       <div class="col-span-12 px-2 lg:col-span-7 lg:px-6">
         <NuxtPage />
       </div> 
-      <div class="hidden lg:block lg:col-span-3 relative">
+      <div class="hidden lg:block md:block md:col-span-3 lg:col-span-3 relative">
         <div class="sidebar">
           <div class="flex items"></div>
 
