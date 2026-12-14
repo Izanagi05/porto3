@@ -1,8 +1,7 @@
-```vue
 <template>
   <div>
     <!-- HEADER -->
-    <h3 class="mb-2 flex items-center font-semibold">
+    <h1 class="mb-2 flex items-center font-semibold page-heading-h3">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="30"
@@ -17,7 +16,7 @@
       </svg>
 
       &nbsp;My Certificates
-    </h3>
+    </h1>
 
     <!-- DESCRIPTION -->
     <p class="text-gray2 mb-4">
@@ -36,7 +35,7 @@
       <div class="col-span-2 mr-4">
         <select
           v-model="selectedYear"
-          :class="[lgAndUp ? 'p-2' : 'p-1', 'project-select']"
+          class="project-select"
         >
           <option
             v-for="year in years"
@@ -147,9 +146,13 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useSeoMeta } from "#imports";
-import { useBreakpoint } from "~/composables/useBreakpoint";
 
-const { lgAndUp } = useBreakpoint();
+defineOgImage("Portfolio", {
+  eyebrow: "CERTIFICATES • IZANAGI FARIS ASLAM",
+  title: "My Certificates",
+  description:
+    "Certifications and completed courses in software engineering, backend development, AI, and modern web technologies.",
+});
 
 useSeoMeta({
   title: "Certificates | Izanagi Faris Aslam",
@@ -160,7 +163,6 @@ useSeoMeta({
   ogTitle: "Certificates | Izanagi Faris Aslam",
   ogDescription:
     "Certificate showcase and learning achievements.",
-  ogImage: "/og-image.png",
   twitterCard: "summary_large_image",
 });
 

@@ -22,7 +22,7 @@
     <h2 class="flex mb-4 text-gray2" style="font-size: 1rem; font-weight: 400">
       <span class="mr-2 flex items-center">
         <svg
-          v-if="mdAndUp"
+          class="hidden md:block"
           width="15"
           height="15"
           viewBox="0 0 15 15"
@@ -38,7 +38,7 @@
       </span>
       <span class="flex items-center">
         <svg
-          v-if="mdAndUp"
+          class="hidden md:block"
           width="15"
           height="15"
           viewBox="0 0 15 15"
@@ -144,8 +144,8 @@
       </p>
       <div class="recent-learnings">
         <div
-          v-for="tech in recentLearnings"
-          :key="tech.name"
+          v-for="(tech, idx) in recentLearnings"
+          :key="`${tech.name}-${idx}`"
           class="skill-item rounded-2xl mr-4 py-3 px-6"
         >
           <!-- <img :src="'/img/icon/' + tech.icon" height="20" class="mr-2" /> -->
@@ -213,7 +213,6 @@
 </template>
 
 <script setup lang="ts">
-const { lgAndUp, mdAndUp } = useBreakpoint();
 const recentLearnings = [
   {
     name: "ML/AI",
@@ -240,6 +239,11 @@ const recentLearnings = [
     icon: "ai-tools.png",
   }, 
 ];
+defineOgImage("Portfolio", {
+  title: "Izanagi Faris Aslam",
+  description:
+    "Software Engineering student building backend and full stack apps with Laravel, Nuxt JS, and PostgreSQL.",
+});
 useSeoMeta({
   title: "Izanagi Faris Aslam | Full Stack Developer",
   description:
@@ -249,7 +253,6 @@ useSeoMeta({
   ogTitle: "Izanagi Faris Aslam | Full Stack Developer",
   ogDescription:
     "Portfolio, services, and work experience in backend and full stack development with Laravel and Nuxt JS.",
-  ogImage: "/og-image.png",
   twitterCard: "summary_large_image",
 });
 const experiences = [

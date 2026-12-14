@@ -1,7 +1,6 @@
-```vue
 <template>
   <div>
-    <h3 class="mb-2 flex items-center font-semibold">
+    <h1 class="mb-2 flex items-center font-semibold page-heading-h3">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="30"
@@ -16,7 +15,7 @@
       </svg>
 
       &nbsp;My Projects
-    </h3>
+    </h1>
 
     <p class="text-gray2 mb-4">
       A collection of projects that reflects my journey in software engineering.
@@ -32,7 +31,7 @@
       <div class="col-span-2 mr-4">
         <select
           v-model="selectedYear"
-          :class="[lgAndUp ? 'p-2' : 'p-1', 'project-select']"
+          class="project-select"
         >
           <option v-for="year in years" :key="year" :value="year">
             {{ year }}
@@ -149,7 +148,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 
-const { lgAndUp } = useBreakpoint();
+defineOgImage("Portfolio", {
+  eyebrow: "PROJECTS • IZANAGI FARIS ASLAM",
+  title: "My Projects",
+  description:
+    "Software engineering projects built with Laravel, Nuxt JS, PostgreSQL, AI, and modern web technologies.",
+});
 
 useSeoMeta({
   title: "Projects | Izanagi Faris Aslam",
@@ -164,8 +168,6 @@ useSeoMeta({
 
   ogDescription:
     "Selected project showcase from backend, full stack, and AI-related development.",
-
-  ogImage: "/og-image.png",
 
   twitterCard: "summary_large_image",
 });

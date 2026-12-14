@@ -1,7 +1,7 @@
 <template>
   <nav>
     <div class="container grid grid-cols-12">
-      <div v-if="!mdAndDown" class="col-start-3 col-span-7 px-4 flex justify-between items-center">
+      <div class="nav-desktop col-start-3 col-span-7 px-4 justify-between items-center">
         <div >
           <ul class="rute flex justify-start font-semibold">
             <li class="mr-6">
@@ -55,7 +55,7 @@
           </svg>
         </button>
       </div>
-      <div v-else class="col-span-12">
+      <div class="nav-mobile col-span-12">
          <div class="flex justify-between items-center" >
            <button class="menu-btn" @click="openSidebar" aria-label="Open menu">
             <svg
@@ -78,6 +78,7 @@
              <button
           class="icon-cta p-2 rounded-full"
           @click="toggleTheme"
+          :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
         >
           <svg
             v-if="!isDark"
@@ -151,8 +152,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 
-const { mdAndDown } = useBreakpoint();
-
 const isDark = ref(false);
 const sidebarOpen = ref(false);
 
@@ -181,6 +180,24 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.nav-desktop {
+  display: none;
+}
+
+.nav-mobile {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .nav-desktop {
+    display: flex;
+  }
+
+  .nav-mobile {
+    display: none;
+  }
+}
+
 .menu-btn{
   background:none;
   border:none;

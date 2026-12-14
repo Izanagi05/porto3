@@ -19,7 +19,9 @@
           <div class="project-modal-body">
             <img
               :src="project.image"
+              :alt="project.title"
               height="250"
+              decoding="async"
               class="project-modal-image"
             />
 
@@ -41,10 +43,10 @@
               </span>
             </div>
             <div class="project-links justify-end">
-              <a :href="project.github" target="_blank" class="project-link btn-default font-medium px-4 py-3  rounded-2xl">
+              <a :href="project.github" target="_blank" rel="noopener noreferrer" class="project-link btn-default font-medium px-4 py-3  rounded-2xl">
                 Github
               </a>
-              <a :href="project.demo" target="_blank" class="project-link btn-default-outline font-medium px-4 py-3  rounded-2xl">
+              <a :href="project.demo" target="_blank" rel="noopener noreferrer" class="project-link btn-default-outline font-medium px-4 py-3  rounded-2xl">
                 Live Demo
               </a>
             </div>

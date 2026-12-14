@@ -3,10 +3,6 @@
     <div
       class="tilt-shell"
       ref="shell"
-      @mousemove="move"
-      @mouseleave="leave"
-      @touchmove="move"
-      @touchend="leave"
     >
       <div
         class="holo-card"
@@ -30,7 +26,7 @@
 
             <div class="photowrap">
               <div class="photoframe">
-                <img :src="photoSrc" :alt="name" />
+                <img :src="photoSrc" :alt="name" decoding="async" />
               </div>
               <div v-if="congratsText" class="congrats-tag">
                 {{ congratsText }}
@@ -118,11 +114,12 @@ export default {
   mounted() {
     const shell = this.$refs.shell;
     const refl = this.$refs.refl;
+    if (!shell || !refl) return;
 
-    shell.addEventListener("mousemove", (event) => {
+    const applyTilt = (clientX, clientY) => {
       const rect = shell.getBoundingClientRect();
-      const relX = (event.clientX - rect.left) / rect.width;
-      const relY = (event.clientY - rect.top) / rect.height;
+      const relX = (clientX - rect.left) / rect.width;
+      const relY = (clientY - rect.top) / rect.height;
       const rotY = (relX - 0.5) * 30;
       const rotX = (relY - 0.5) * -30;
 
@@ -133,45 +130,36 @@ export default {
       const lightY = this.scale(relY, 0, 1, 130, -30);
       refl.style.backgroundImage = `radial-gradient(circle at ${lightX}% ${lightY}%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 60%)`;
       refl.style.opacity = 1;
-    });
+    };
 
-    shell.addEventListener("mouseleave", () => {
+    this._onMouseMove = (event) => applyTilt(event.clientX, event.clientY);
+    this._onTouchMove = (event) => {
+      if (event.touches && event.touches[0]) {
+        applyTilt(event.touches[0].clientX, event.touches[0].clientY);
+      }
+    };
+    this._onReset = () => {
       shell.style.transform = "rotateY(0deg) rotateX(0deg)";
       shell.style.transition = ".6s ease";
       refl.style.opacity = 0;
-    });
+    };
 
-    shell.addEventListener("touchmove", (event) => {
-      const rect = shell.getBoundingClientRect();
-      const relX = (event.touches[0].clientX - rect.left) / rect.width;
-      const relY = (event.touches[0].clientY - rect.top) / rect.height;
-      const rotY = (relX - 0.5) * 30;
-      const rotX = (relY - 0.5) * -30;
-
-      shell.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-      shell.style.transition = "0s";
-
-      const lightX = this.scale(relX, 0, 1, 130, -30);
-      const lightY = this.scale(relY, 0, 1, 130, -30);
-      refl.style.backgroundImage = `radial-gradient(circle at ${lightX}% ${lightY}%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 60%)`;
-      refl.style.opacity = 1;
-    });
-
-    shell.addEventListener("touchend", () => {
-      shell.style.transform = "rotateY(0deg) rotateX(0deg)";
-      shell.style.transition = ".6s ease";
-      refl.style.opacity = 0;
-    });
+    shell.addEventListener("mousemove", this._onMouseMove);
+    shell.addEventListener("mouseleave", this._onReset);
+    shell.addEventListener("touchmove", this._onTouchMove, { passive: true });
+    shell.addEventListener("touchend", this._onReset);
+  },
+  beforeUnmount() {
+    const shell = this.$refs.shell;
+    if (!shell) return;
+    if (this._onMouseMove) shell.removeEventListener("mousemove", this._onMouseMove);
+    if (this._onReset) shell.removeEventListener("mouseleave", this._onReset);
+    if (this._onTouchMove) shell.removeEventListener("touchmove", this._onTouchMove);
+    if (this._onReset) shell.removeEventListener("touchend", this._onReset);
   },
   methods: {
     scale(x, inMin, inMax, outMin, outMax) {
       return ((x - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
-    },
-    move() {
-      // sengaja kosong, karena efek mouse ditangani via event listener di mounted()
-    },
-    leave() {
-      // sengaja kosong, karena efek mouse ditangani via event listener di mounted()
     },
     flipCard() {
       const card = this.$refs.card;

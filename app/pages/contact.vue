@@ -1,6 +1,6 @@
 <template>
   <div class="">
-    <h3 class="mb-2 flex items-center font-semibold">
+    <h1 class="mb-2 flex items-center font-semibold page-heading-h3">
       <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
         <path d="M0 0h24v24H0z" fill="none" />
         <path
@@ -9,7 +9,7 @@
         />
       </svg>
       &nbsp;Contact
-    </h3>
+    </h1>
 
     <p class="text-gray2 mb-4">
       If you have an idea, collaboration opportunity, internship offer, or freelance project, feel free to reach out.
@@ -70,19 +70,24 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import axios from "axios";
 
-useSeoMeta({
-   title: "Contact | Izanagi Faris Aslam", 
+defineOgImage("Portfolio", {
+  eyebrow: "CONTACT • IZANAGI FARIS ASLAM",
+  title: "Get in Touch",
   description:
     "Contact Izanagi Faris Aslam for collaboration, freelance work, internship, or software engineering discussions.",
-  
+});
+
+useSeoMeta({
+  title: "Contact | Izanagi Faris Aslam",
+  description:
+    "Contact Izanagi Faris Aslam for collaboration, freelance work, internship, or software engineering discussions.",
+
   keywords:
     "Contact Izanagi Faris Aslam, Software Engineer Contact, Freelance Developer, Internship, Collaboration, Backend Developer, Full Stack Developer",
   ogTitle: "Contact | Izanagi Faris Aslam",
   ogDescription:
     "Contact page for collaboration, freelance, internship, and software engineering discussion.",
-  ogImage: "/og-image.png",
   twitterCard: "summary_large_image",
 });
 
@@ -108,15 +113,21 @@ const send = async () => {
   loading.value = true;
 
   try {
-    await axios.post("https://formspree.io/f/mdorzkzp", {
-      email: email.value,
-      message:
-        "Name: " +
-        name.value +
-        "\nSubject: " +
-        subject.value +
-        "\nMessage: " +
-        message.value,
+    await $fetch("https://formspree.io/f/mdorzkzp", {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+      },
+      body: {
+        email: email.value,
+        message:
+          "Name: " +
+          name.value +
+          "\nSubject: " +
+          subject.value +
+          "\nMessage: " +
+          message.value,
+      },
     });
 
     alert("Pesan berhasil dikirim.");
@@ -218,4 +229,4 @@ const send = async () => {
     font-size: 1.25rem;
   }
 }
-</style>a
+</style>

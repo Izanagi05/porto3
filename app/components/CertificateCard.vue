@@ -1,12 +1,14 @@
 <template>
   <article
-    :class="[lgAndUp?'col-span-6':'col-span-12','project-card p-4 rounded-2xl']"
+    class="col-span-12 lg:col-span-6 project-card p-4 rounded-2xl"
     @click="$emit('open', certificate)"
   >
     <img
       :src="certificate.image"
       class="project-image"
       :alt="certificate.title"
+      loading="lazy"
+      decoding="async"
     />
 
     <div class="project-body">
@@ -28,8 +30,6 @@
 </template>
 
 <script setup lang="ts">
-
-const { lgAndUp } = useBreakpoint();
 defineProps<{
   certificate: {
     id: number;

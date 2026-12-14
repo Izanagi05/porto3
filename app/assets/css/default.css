@@ -60,7 +60,7 @@ html.dark {
 }
 @font-face {
   font-family: "SF Pro Text";
-  src: url("~/assets/fonts/JetBrainsMono-Light.ttf") format("opentype");
+  src: url("~/assets/fonts/JetBrainsMono-Light.ttf") format("truetype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -68,7 +68,7 @@ html.dark {
 /* 
 @font-face {
   font-family: "SF Pro Text";
-  src: url("~/assets/fonts/JetBrainsMono-Regular.ttf") format("opentype");
+  src: url("~/assets/fonts/JetBrainsMono-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -76,7 +76,7 @@ html.dark {
 
 @font-face {
   font-family: "SF Pro Text";
-  src: url("~/assets/fonts/JetBrainsMono-Medium.ttf") format("opentype");
+  src: url("~/assets/fonts/JetBrainsMono-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -84,7 +84,7 @@ html.dark {
 
 @font-face {
   font-family: "SF Pro Text";
-  src: url("~/assets/fonts/JetBrainsMono-SemiBold.ttf") format("opentype");
+  src: url("~/assets/fonts/JetBrainsMono-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -92,7 +92,7 @@ html.dark {
 
 @font-face {
   font-family: "SF Pro Text";
-  src: url("~/assets/fonts/JetBrainsMono-Bold.ttf") format("opentype");
+  src: url("~/assets/fonts/JetBrainsMono-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -100,14 +100,14 @@ html.dark {
 
 @font-face {
   font-family: "Source Code Pro";
-  src: url("~/assets/fonts/SourceCodePro-Medium.ttf") format("opentype");
+  src: url("~/assets/fonts/SourceCodePro-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Source Code Pro";
-  src: url("~/assets/fonts/SourceCodePro-Regular.ttf") format("opentype");
+  src: url("~/assets/fonts/SourceCodePro-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -134,12 +134,20 @@ p {
   font-family: "Source Code Pro", sans-serif;
 }
 
+.page-heading-h2 {
+  font-size: 1.5em;
+}
+.page-heading-h3 {
+  font-size: 1.17em;
+}
+
 .hidden{
   display: none;
 }
 .project-select {
   width: 100%;
-  height: 100%; 
+  height: 100%;
+  padding: 0.25rem;
   border: 1px solid var(--grid-color);
   border-radius: 14px;
   background: var(--cswhite2);
@@ -147,6 +155,11 @@ p {
   outline: none;
   cursor: pointer;
   transition: 0.25s;
+}
+@media (min-width: 1024px) {
+  .project-select {
+    padding: 0.5rem;
+  }
 }
 
 .project-select:hover {

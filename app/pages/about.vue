@@ -1,10 +1,10 @@
 <template>
   <div class="" >
-    <div v-if="smAndDown">
+    <div class="mobile-holo-card">
       <HoloCard
               name="Izanagi Faris Aslam"
               eyebrow="◈ zaasunivers 2.0 ◈"
-              photoSrc="./img/poto.webp"
+              photoSrc="/img/poto.webp"
               orgName="Software Engineering"
               brandName="@zaa.frsslm"
               congratsText="Serabutan"
@@ -15,13 +15,13 @@
               />
     <br>
     </div>
-    <h2 class="mb-2 flex items-center font-semibold">
+    <h1 class="mb-2 flex items-center font-semibold page-heading-h2">
     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
 	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="currentColor" d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1" />
 </svg>
       &nbsp;About Me
-    </h2>
+    </h1>
     <p class="text-gray2 mb-4">
       Learn more about my journey, technical interests, skills, and the
       technologies I use to build modern software.
@@ -62,7 +62,14 @@
             v-for="(tc, i) in [...specialized, ...specialized]"
             :key="'left' + i"
           >
-            <img :src="'/img/icon/' + tc.src" height="20" class="mr-2" />
+            <img
+              :src="'/img/icon/' + tc.src"
+              :alt="tc.expm"
+              height="20"
+              loading="lazy"
+              decoding="async"
+              class="mr-2"
+            />
             <p class="text-gray">{{ tc.expm }}</p>
           </div>
         </div>
@@ -75,7 +82,14 @@
             v-for="(tc, i) in [...specialized, ...specialized]"
             :key="'right' + i"
           >
-            <img :src="'/img/icon/' + tc.src" height="20" class="mr-2" />
+            <img
+              :src="'/img/icon/' + tc.src"
+              :alt="tc.expm"
+              height="20"
+              loading="lazy"
+              decoding="async"
+              class="mr-2"
+            />
             <p class="text-gray">{{ tc.expm }}</p>
           </div>
         </div>
@@ -102,6 +116,10 @@
     <img
       :src="'/img/icon/' + tech.icon"
       :alt="tech.name"
+      width="52"
+      height="52"
+      loading="lazy"
+      decoding="async"
       class="tech-icon"
     />
 
@@ -118,8 +136,15 @@
 </template>
 
 <script setup lang="ts" >
+import { ref } from "vue";
 
-const { smAndDown } = useBreakpoint();
+defineOgImage("Portfolio", {
+  eyebrow: "ABOUT • IZANAGI FARIS ASLAM",
+  title: "About Me",
+  description:
+    "Software Engineering student specializing in Laravel, Nuxt JS, and PostgreSQL for backend and full stack web development.",
+});
+
 useSeoMeta({
   title: 'About | Izanagi Faris Aslam', 
   description:
@@ -130,12 +155,9 @@ useSeoMeta({
     'About | Izanagi Faris Aslam',
   ogDescription:
     'Learn about my background, technical skills, technology stack, and continuous learning journey in software engineering.',
-  ogImage:
-    '/og-image.png',
   twitterCard:
     'summary_large_image',
 })
-import { ref } from "vue";
 
 const specialized = ref([
   { expm: "HTML", src: "thtml.png" },
@@ -177,4 +199,9 @@ const techStacks = [
 ]
 </script>
 <style scoped>
+@media (min-width: 768px) {
+  .mobile-holo-card {
+    display: none;
+  }
+}
 </style>

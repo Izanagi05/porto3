@@ -1,5 +1,8 @@
 import { computed, onMounted, onUnmounted } from "vue"
 
+let activeListeners = 0
+let resizeHandler: (() => void) | null = null
+
 export const useBreakpoint = () => {
   const width = useState<number>("breakpoint-width", () => 0)
   const isClientReady = useState<boolean>("breakpoint-ready", () => false)
@@ -12,12 +15,20 @@ export const useBreakpoint = () => {
   onMounted(() => {
     update()
     isClientReady.value = true
-    window.addEventListener("resize", update)
+    if (activeListeners === 0) {
+      resizeHandler = update
+      window.addEventListener("resize", resizeHandler, { passive: true })
+    }
+    activeListeners++
   })
 
   onUnmounted(() => {
     if (!import.meta.client) return
-    window.removeEventListener("resize", update)
+    activeListeners = Math.max(0, activeListeners - 1)
+    if (activeListeners === 0 && resizeHandler) {
+      window.removeEventListener("resize", resizeHandler)
+      resizeHandler = null
+    }
   })
 
   return {

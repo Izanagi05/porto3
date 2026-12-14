@@ -35,25 +35,12 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      crawlLinks: true, 
-      routes: ['/', '/about', '/certificate', '/contact'],
+      crawlLinks: true,
+      routes: ['/', '/about', '/projects', '/certificate', '/contact'],
     },
   },
   aiReady: {
     llmsTxt: true,
     markdown: true,
-  }, 
-  app: {
-    head: {
-      link: [
-        {
-          rel: 'preload',
-          as: 'font',
-          type: 'font/ttf',
-          href: '/assets/fonts/JetBrainsMono-Regular.ttf',
-          crossorigin: 'anonymous',
-        },
-      ],
-    },
   },
 })

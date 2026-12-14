@@ -22,6 +22,7 @@
             <img
               :src="certificate.image"
               height="250"
+              decoding="async"
               class="project-modal-image"
               :alt="certificate.title"
             />
@@ -39,6 +40,7 @@
               <a
                 :href="certificate.url"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="project-link btn-default font-medium px-4 py-3 rounded-2xl"
               >
                 View Certificate
